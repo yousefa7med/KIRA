@@ -1,4 +1,4 @@
-import 'package:kira/core/utilities/validators.dart';
+import 'package:kira/core/utilities/app_validators.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -102,7 +102,7 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                               AppTextFormField(
                                 label: "اسم المستخدم",
                                 controller: userNameController,
-                                validator: Validator.signupNameValidator(),
+                                validator: AppValidator.signupNameValidator(),
                               ),
                               const Gap(6),
                               Text(
@@ -115,7 +115,7 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                               AppTextFormField(
                                 label: "البريد الالكتروني",
                                 controller: emailController,
-                                validator: Validator.emailValidator(),
+                                validator: AppValidator.emailValidator(),
                               ),
                               const Gap(6),
                               Text(
@@ -129,7 +129,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "كلمة المرور",
                                 controller: passwordController,
                                 isPasswordField: true,
-                                validator: Validator.signupPasswordValidator(),
+                                validator:
+                                    AppValidator.signupPasswordValidator(),
                               ),
                               const Gap(6),
                               Text(
@@ -143,10 +144,11 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "تأكيد كلمة المرور ",
                                 controller: confirmPasswordController,
                                 isPasswordField: true,
-                                validator: Validator.confirmPasswordValidator(
-                                  originalPasswordGetter: () =>
-                                      passwordController.text,
-                                ),
+                                validator:
+                                    AppValidator.confirmPasswordValidator(
+                                      originalPasswordGetter: () =>
+                                          passwordController.text,
+                                    ),
                               ),
                               const Gap(56),
                             ],

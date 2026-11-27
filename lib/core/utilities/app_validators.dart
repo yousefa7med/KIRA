@@ -1,4 +1,4 @@
-abstract class Validator {
+abstract class AppValidator {
   static bool _isEmail(String? email) {
     const pattern =
         r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z]{2,})+$";

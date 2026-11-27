@@ -1,4 +1,4 @@
-import 'package:kira/core/utilities/validators.dart';
+import 'package:kira/core/utilities/app_validators.dart';
 import 'package:kira/features/auth/data/models/signup_model.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -106,7 +106,7 @@ class _LoginViewState extends State<LoginView> {
                                   AppTextFormField(
                                     label: "البريد الالكتروني",
                                     controller: emailController,
-                                    validator: Validator.emailValidator(),
+                                    validator: AppValidator.emailValidator(),
                                     enabled: !state.isBusy,
                                   ),
                                   const Gap(6),
@@ -128,7 +128,7 @@ class _LoginViewState extends State<LoginView> {
                                     isPasswordField: true,
                                     controller: passwordController,
                                     validator:
-                                        Validator.loginPasswordValidator(),
+                                        AppValidator.loginPasswordValidator(),
                                   ),
                                   const Gap(4),
 
