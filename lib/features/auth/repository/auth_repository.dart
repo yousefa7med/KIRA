@@ -9,6 +9,7 @@ abstract class AuthRepository {
   Future<Result<Map<String, dynamic>>> login(String email, String password);
   Future<Result<Map<String, dynamic>>> signup(SignUpModel user);
   Future<Result<Map<String, dynamic>>> requestChangePasswordOTP(String email);
+  Future<Result<String>> verifyOtp(String email, String otpCode);
 
   // Future<Result<Map<String, dynamic>>> loginWithGoogle();
   // Future<Result<Map<String, dynamic>>> registerWithGoogle();
@@ -51,6 +52,18 @@ class AuthRepositoryImp implements AuthRepository {
   ) async {
     try {
       final response = await dataSource.requestChangePasswordOTP(email);
+      return Success(response);
+    } on DioException catch (e) {
+      return Error(ErrorMapper.map(e));
+    } catch (e) {
+      return const Error(ApiFailure('حدث خطأ غير متوقع'));
+    }
+  }
+
+  @override
+  Future<Result<String>> verifyOtp(String email, String otpCode) async {
+    try {
+      final response = await dataSource.validateOtp(email, otpCode);
       return Success(response);
     } on DioException catch (e) {
       return Error(ErrorMapper.map(e));

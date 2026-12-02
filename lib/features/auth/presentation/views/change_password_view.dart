@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
@@ -165,24 +167,27 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                 onPressed: state.isBusy
                                     ? null
                                     : () async {
-                                        // if (formKey.currentState!.validate()) {
-                                        //   final isSeccess = await context
-                                        //       .read<AuthCubit>()
-                                        //       .requestChangePasswordOTP(
-                                        //         emailController.text,
-                                        //       );
-                                        //   if (isSeccess) {
-                                        AppNavigation.pushName(
-                                          context: context,
-                                          route: AppRoutes.otp,
-                                          argument: ResetPasswordOtpArguments(
-                                            newPassword:
-                                                newPasswordController.text,
-                                            email: emailController.text,
-                                          ),
-                                        );
-                                        //   }
-                                        // }
+                                        if (formKey.currentState!.validate()) {
+                                          log("true");
+                                          final isSeccess = await context
+                                              .read<AuthCubit>()
+                                              .requestChangePasswordOTP(
+                                                emailController.text,
+                                              );
+                                          if (isSeccess) {
+                                            AppNavigation.pushName(
+                                              context: context,
+                                              route: AppRoutes.otp,
+                                              argument:
+                                                  ResetPasswordOtpArguments(
+                                                    newPassword:
+                                                        newPasswordController
+                                                            .text,
+                                                    email: emailController.text,
+                                                  ),
+                                            );
+                                          }
+                                        }
                                       },
                                 child: const Text(
                                   "تغيير كلمة المرور",

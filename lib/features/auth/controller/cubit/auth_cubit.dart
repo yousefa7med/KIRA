@@ -65,6 +65,25 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  Future<bool> validateOtp(String email, String otpCode) async {
+    emit(state.copyWith(activeAction: AuthAction.vetifyOtp));
+
+    final result = await _authRepository.verifyOtp(email, otpCode);
+    switch (result) {
+      case Success():
+        emit(AuthActionState(activeAction: AuthAction.idle));
+        return true;
+      case Error():
+        emit(
+          AuthFailure(
+            activeAction: AuthAction.idle,
+            message: result.failure.message,
+          ),
+        );
+        return false;
+    }
+  }
+
   Future<bool> signinWithGoogle() async {
     emit(state.copyWith(activeAction: AuthAction.googleLogin));
 
