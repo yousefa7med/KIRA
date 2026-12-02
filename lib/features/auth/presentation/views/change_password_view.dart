@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
 import 'package:kira/core/config/configrations.dart';
 import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
@@ -24,15 +23,11 @@ class ChangePasswordView extends StatefulWidget {
 }
 
 class _ChangePasswordViewState extends State<ChangePasswordView> {
-  late final TextEditingController newPasswordController;
   late final TextEditingController emailController;
-  late final TextEditingController confirmPasswordController;
   late final GlobalKey<FormState> formKey;
   @override
   void initState() {
-    newPasswordController = TextEditingController();
     emailController = TextEditingController(text: widget.email);
-    confirmPasswordController = TextEditingController();
     formKey = GlobalKey<FormState>();
 
     super.initState();
@@ -40,8 +35,6 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
 
   @override
   void dispose() {
-    newPasswordController.dispose();
-    confirmPasswordController.dispose();
     emailController.dispose();
     super.dispose();
   }
@@ -56,7 +49,6 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
           },
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
-        title: const Text("تغيير كلمة المرور", style: AppTextStyle.bold22),
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -84,12 +76,19 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                         children: [
                           Column(
                             children: [
-                              const Gap(34),
-                              SvgPicture.asset(
-                                Assets.illustrationsPasswordIllustration,
-                              ),
                               const Gap(42),
-
+                              SvgPicture.asset(
+                                Assets.illustrationsEmailIllustration,
+                              ),
+                              const Gap(32),
+                              Text(
+                                "أدخل بريدك الإلكتروني وسنرسل إليك رمز تحقق (OTP) لإعادة تعيين كلمة المرور.",
+                                style: AppTextStyle.semiBold20.copyWith(
+                                  color: AppColors.lightGrey,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                              const Gap(16),
                               Align(
                                 alignment: AlignmentGeometry.centerRight,
                                 child: Text(
@@ -108,53 +107,37 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                 validator: AppValidator.emailValidator(),
                                 enabled: !state.isBusy,
                               ),
-                              const Gap(6),
-
-                              Align(
-                                alignment: AlignmentGeometry.centerRight,
-                                child: Text(
-                                  "كلمة المرور الجديدة",
-                                  style: AppTextStyle.semiBold20.copyWith(
-                                    color: AppColors.primary,
-                                    // fontSize: 18,
-                                  ),
-                                  textAlign: TextAlign.start,
-                                ),
-                              ),
                               const Gap(4),
-                              AppTextFormField(
-                                enabled: !state.isBusy,
 
-                                label: "كلمة المرور الجديدة",
-                                isPasswordField: true,
-                                controller: newPasswordController,
-                                validator:
-                                    AppValidator.signupPasswordValidator(),
-                              ),
-                              const Gap(6),
-                              Align(
-                                alignment: AlignmentGeometry.centerRight,
-                                child: Text(
-                                  "تأكيد كلمة المرور",
-                                  style: AppTextStyle.semiBold20.copyWith(
-                                    color: AppColors.primary,
-                                    // fontSize: 18,
-                                  ),
-                                  textAlign: TextAlign.start,
-                                ),
-                              ),
-                              const Gap(4),
-                              AppTextFormField(
-                                enabled: !state.isBusy,
-
-                                label: "تأكيد كلمة المرور",
-                                isPasswordField: true,
-                                controller: confirmPasswordController,
-                                validator:
-                                    AppValidator.confirmPasswordValidator(
-                                      originalPasswordGetter: () =>
-                                          newPasswordController.text,
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'تذكرت كلمة المرور؟ ',
+                                    style: AppTextStyle.semiBold12.copyWith(
+                                      color: AppColors.line,
                                     ),
+                                  ),
+
+                                  GestureDetector(
+                                    onTap: () {
+                                      AppNavigation.pop(context);
+                                    },
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          'تسجيل الدخول',
+                                          style: AppTextStyle.bold12.copyWith(
+                                            color: AppColors.primary,
+                                            decoration:
+                                                TextDecoration.underline,
+                                          ),
+                                        ),
+                                        const Gap(16),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -178,13 +161,6 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                             AppNavigation.pushName(
                                               context: context,
                                               route: AppRoutes.otp,
-                                              argument:
-                                                  ResetPasswordOtpArguments(
-                                                    newPassword:
-                                                        newPasswordController
-                                                            .text,
-                                                    email: emailController.text,
-                                                  ),
                                             );
                                           }
                                         }

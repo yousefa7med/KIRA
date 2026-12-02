@@ -4,6 +4,7 @@ import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
 import 'package:kira/core/di/di.dart';
 import 'package:kira/features/auth/presentation/flow/auth_flow.dart';
 import 'package:kira/features/auth/presentation/views/change_password_view.dart';
+import 'package:kira/features/auth/presentation/views/reset_password_view.dart';
 import 'package:kira/features/auth/presentation/views/otp_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -75,6 +76,12 @@ abstract class AppRouter {
           pageBuilder: (context, animation, secondaryAnimation) =>
               ChangePasswordView(email: email),
         );
+      case AppRoutes.resetPassword:
+        return pageRouteBuilderMethod(
+          settings: settings,
+          pageBuilder: (context, animation, secondaryAnimation) =>
+              const ResetPasswordView(),
+        );
       case AppRoutes.otp:
         final arguments = settings.arguments as ResetPasswordOtpArguments;
         return pageRouteBuilderMethod(
@@ -99,6 +106,8 @@ abstract class AppRoutes {
   static const String login = '/';
   static const String otp = '/otp';
   static const String changePassword = '/changePassword';
+  static const String resetPassword = '/resetPassword';
+
   static const String signupStep1 = '/signupStep1';
   static const String signupStep2 = '/signupStep2';
   static const String signupStep3 = '/signupStep3';

@@ -28,6 +28,8 @@ class Assets {
 
   static const String iconsX = "assets/icons/X.svg";
 
+  static const String illustrationsEmailIllustration = "assets/illustrations/email_illustration.svg";
+
   static const String illustrationsOTPIllustration = "assets/illustrations/OTP_illustration.svg";
 
   static const String illustrationsPasswordIllustration = "assets/illustrations/password_illustration.svg";
