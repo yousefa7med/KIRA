@@ -47,13 +47,22 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  Future<bool> changePassword(String newPassword) async {
-    emit(state.copyWith(activeAction: AuthAction.changePassword));
-
-    await Future.delayed(const Duration(seconds: 2), () {});
-    emit(state.copyWith(activeAction: AuthAction.idle));
-
-    return true;
+  Future<bool> requestChangePasswordOTP(String email) async {
+    emit(AuthActionState(activeAction: AuthAction.changePassword));
+    final result = await _authRepository.requestChangePasswordOTP(email);
+    switch (result) {
+      case Success():
+        emit(AuthActionState(activeAction: AuthAction.idle));
+        return true;
+      case Error():
+        emit(
+          AuthFailure(
+            activeAction: AuthAction.idle,
+            message: result.failure.message,
+          ),
+        );
+        return false;
+    }
   }
 
   Future<bool> signinWithGoogle() async {

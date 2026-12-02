@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
 import 'package:kira/core/di/di.dart';
 import 'package:kira/features/auth/presentation/flow/auth_flow.dart';
 import 'package:kira/features/auth/presentation/views/change_password_view.dart';
@@ -68,16 +69,18 @@ abstract class AppRouter {
               const SignupStepThreeView(),
         );
       case AppRoutes.changePassword:
+        final email = settings.arguments as String?;
         return pageRouteBuilderMethod(
           settings: settings,
           pageBuilder: (context, animation, secondaryAnimation) =>
-              const ChangePasswordView(),
+              ChangePasswordView(email: email),
         );
       case AppRoutes.otp:
+        final arguments = settings.arguments as ResetPasswordOtpArguments;
         return pageRouteBuilderMethod(
           settings: settings,
           pageBuilder: (context, animation, secondaryAnimation) =>
-              const OtpView(),
+              OtpView(arguments: arguments),
         );
 
       default:

@@ -140,6 +140,7 @@ class _LoginViewState extends State<LoginView> {
                                         AppNavigation.pushName(
                                           context: context,
                                           route: AppRoutes.changePassword,
+                                          argument: emailController.text,
                                         );
                                       },
                                       child: Text(

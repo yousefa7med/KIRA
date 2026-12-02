@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
 import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
@@ -13,8 +14,8 @@ import 'package:kira/features/auth/presentation/widgets/otp_field.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OtpView extends StatelessWidget {
-  const OtpView({super.key});
-
+  const OtpView({super.key, required this.arguments});
+  final ResetPasswordOtpArguments arguments;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,7 +26,7 @@ class OtpView extends StatelessWidget {
           },
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
-        title: const Text("", style: AppTextStyle.bold22),
+        // title: const Text("", style: AppTextStyle.bold22),
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -52,18 +53,23 @@ class OtpView extends StatelessWidget {
                         ),
                         const Gap(4),
                         Text(
-                          "Le****3@gmail.com",
+                          arguments.email,
                           style: AppTextStyle.regular16.copyWith(
                             color: AppColors.grey,
                           ),
                         ),
                         const Gap(34),
-                        OtpField(
-                          onChanged: (value) {
-                            print(value);
-                          },
-                          onCompleted: (otp) {
-                            log('Complete OTP: $otp');
+                        BlocBuilder<AuthCubit, AuthState>(
+                          builder: (context, state) {
+                            return OtpField(
+                              enabled: !state.isLoading(AuthAction.vetifyOtp),
+                              onChanged: (value) {
+                                print(value);
+                              },
+                              onCompleted: (otp) {
+                                log('Complete OTP: $otp');
+                              },
+                            );
                           },
                         ),
                         const Gap(48),
@@ -72,7 +78,7 @@ class OtpView extends StatelessWidget {
                     BlocBuilder<AuthCubit, AuthState>(
                       builder: (context, state) {
                         return AppButtons(
-                          isLoading: state.isLoading(AuthAction.login),
+                          isLoading: state.isLoading(AuthAction.vetifyOtp),
                           onPressed: state.isBusy ? null : () {},
                           child: const Text(
                             "تأكيد",
