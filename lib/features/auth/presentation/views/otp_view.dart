@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
+import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
@@ -15,9 +17,10 @@ import 'package:material_ui/material_ui.dart';
 
 class OtpView extends StatelessWidget {
   const OtpView({super.key, required this.arguments});
-  final ResetPasswordOtpArguments arguments;
+  final SendOtpArguments arguments;
   @override
   Widget build(BuildContext context) {
+    log(arguments.remainingSeconds.toString());
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -26,7 +29,6 @@ class OtpView extends StatelessWidget {
           },
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
-        // title: const Text("", style: AppTextStyle.bold22),
       ),
       body: SafeArea(
         child: LayoutBuilder(
@@ -42,7 +44,7 @@ class OtpView extends StatelessWidget {
                   children: [
                     Column(
                       children: [
-                        const Gap(34),
+                        const Gap(42),
                         SvgPicture.asset(Assets.illustrationsOTPIllustration),
                         const Gap(34),
 
@@ -72,6 +74,15 @@ class OtpView extends StatelessWidget {
                             );
                           },
                         ),
+                        const Gap(8),
+                        ResendOtp(
+                          durationInSeconds: arguments.remainingSeconds,
+                          requestNewOtp: () async {
+                            return await context.read<AuthCubit>().resendOtp(
+                              arguments.email,
+                            );
+                          },
+                        ),
                         const Gap(48),
                       ],
                     ),
@@ -93,6 +104,110 @@ class OtpView extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class ResendOtp extends StatefulWidget {
+  const ResendOtp({
+    super.key,
+    required this.durationInSeconds,
+    required this.requestNewOtp,
+  });
+  final int durationInSeconds;
+  final Future<int?> Function() requestNewOtp;
+  @override
+  State<ResendOtp> createState() => _ResendOtpState();
+}
+
+class _ResendOtpState extends State<ResendOtp> {
+  Timer? _timer;
+  late DateTime _endTime;
+  late int _remainingSeconds;
+  late bool enabled;
+  @override
+  void initState() {
+    enabled = widget.durationInSeconds == 0 ? true : false;
+    _startCountDown(widget.durationInSeconds);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _startCountDown(int seconds) {
+    _timer?.cancel();
+    _endTime = DateTime.now().add(Duration(seconds: seconds));
+    _updateRemainingTime();
+
+    _timer = Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => _updateRemainingTime(),
+    );
+  }
+
+  void _updateRemainingTime() {
+    final remaining = _endTime.difference(DateTime.now()).inSeconds;
+
+    if (!mounted) return;
+
+    setState(() {
+      _remainingSeconds = remaining > 0 ? remaining : 0;
+
+      if (remaining > 0) {
+        _remainingSeconds = remaining;
+      } else {
+        _remainingSeconds = 0;
+        enabled = true;
+      }
+    });
+
+    if (_remainingSeconds == 0) {
+      _timer?.cancel();
+    }
+  }
+
+  String get _formattedTime {
+    final minutes = (_remainingSeconds ~/ 60).toString().padLeft(2, '0');
+    final seconds = (_remainingSeconds % 60).toString().padLeft(2, '0');
+
+    return '$minutes:$seconds';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: AlignmentGeometry.centerRight,
+      child: TextButton(
+        onPressed: enabled
+            ? () async {
+                final newRemainingSeconds = await widget.requestNewOtp();
+                _startCountDown(newRemainingSeconds??0);
+              }
+            : null,
+        style: TextButton.styleFrom(
+          padding: EdgeInsets.zero,
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        child: enabled
+            ? const Text(
+                " إعادة إرسال رمز التحقق",
+                style: AppTextStyle.medium14,
+              )
+            : Row(
+                children: [
+                  const Text(
+                    "إعادة الارسال خلال: ",
+                    style: AppTextStyle.medium14,
+                  ),
+                  Text(_formattedTime, style: AppTextStyle.medium14),
+                ],
+              ),
       ),
     );
   }

@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
+import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/di/di.dart';
 import 'package:kira/features/auth/presentation/flow/auth_flow.dart';
 import 'package:kira/features/auth/presentation/views/change_password_view.dart';
@@ -83,7 +83,7 @@ abstract class AppRouter {
               const ResetPasswordView(),
         );
       case AppRoutes.otp:
-        final arguments = settings.arguments as ResetPasswordOtpArguments;
+        final arguments = settings.arguments as SendOtpArguments;
         return pageRouteBuilderMethod(
           settings: settings,
           pageBuilder: (context, animation, secondaryAnimation) =>

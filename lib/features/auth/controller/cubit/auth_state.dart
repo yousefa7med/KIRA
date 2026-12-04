@@ -1,6 +1,14 @@
 part of 'auth_cubit.dart';
 
-enum AuthAction { idle, login, googleLogin, signup, vetifyOtp, changePassword }
+enum AuthAction {
+  idle,
+  login,
+  googleLogin,
+  signup,
+  resendOtp,
+  vetifyOtp,
+  changePassword,
+}
 
 sealed class AuthState {
   final AuthAction activeAction;

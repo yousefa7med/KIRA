@@ -10,7 +10,7 @@ abstract class AuthRemoteDataSource {
   Future<Map<String, dynamic>> login(String email, String password);
   Future<Map<String, dynamic>> signup(SignUpModel user);
   Future<Map<String, dynamic>> requestChangePasswordOTP(String email);
-  // Future<Map<String, dynamic>> resendOtp(String email);
+  Future<Map<String, dynamic>> resendOtp(String email);
   // Future<Map<String, dynamic>> changePassword(String email);
   Future<String> validateOtp(String email, String otpCode);
 
@@ -73,9 +73,12 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
 
   // }
 
-  // @override
-  // Future<Map<String, dynamic>> resendOtp(String email) {
-  //   final response=await dio.post(ApiEndpoints.resetPassword);
-
-  // }
+  @override
+  Future<Map<String, dynamic>> resendOtp(String email) async {
+    final response = await dio.post(
+      ApiEndpoints.resendOTP,
+      data: {"email": email},
+    );
+    return response.data;
+  }
 }

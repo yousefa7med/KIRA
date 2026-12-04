@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/network/utils/result.dart';
 import 'package:kira/features/auth/data/models/signup_model.dart';
 import 'package:kira/features/auth/repository/auth_repository.dart';
@@ -47,13 +48,13 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  Future<bool> requestChangePasswordOTP(String email) async {
+  Future<SendOtpArguments?> requestChangePasswordOTP(String email) async {
     emit(AuthActionState(activeAction: AuthAction.changePassword));
     final result = await _authRepository.requestChangePasswordOTP(email);
     switch (result) {
       case Success():
         emit(AuthActionState(activeAction: AuthAction.idle));
-        return true;
+        return result.data;
       case Error():
         emit(
           AuthFailure(
@@ -61,7 +62,7 @@ class AuthCubit extends Cubit<AuthState> {
             message: result.failure.message,
           ),
         );
-        return false;
+        return null;
     }
   }
 
@@ -91,5 +92,18 @@ class AuthCubit extends Cubit<AuthState> {
     emit(state.copyWith(activeAction: AuthAction.idle));
 
     return true;
+  }
+
+  Future<int?> resendOtp(String email) async {
+    emit(state.copyWith(activeAction: AuthAction.resendOtp));
+    final result = await _authRepository.resendOtp(email);
+    switch (result) {
+      case Success<int>():
+        emit(AuthActionState(activeAction: AuthAction.idle));
+        return result.data;
+      case Error<int>():
+        emit(AuthActionState(activeAction: AuthAction.idle));
+    }
+    return null;
   }
 }

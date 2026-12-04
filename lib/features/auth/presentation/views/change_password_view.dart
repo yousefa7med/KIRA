@@ -3,6 +3,8 @@ import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
+import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/config/configrations.dart';
 import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
@@ -83,7 +85,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                               const Gap(32),
                               Text(
                                 "أدخل بريدك الإلكتروني وسنرسل إليك رمز تحقق (OTP) لإعادة تعيين كلمة المرور.",
-                                style: AppTextStyle.semiBold20.copyWith(
+                                style: AppTextStyle.semiBold16.copyWith(
                                   color: AppColors.lightGrey,
                                 ),
                                 textAlign: TextAlign.center,
@@ -123,18 +125,12 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                     onTap: () {
                                       AppNavigation.pop(context);
                                     },
-                                    child: Column(
-                                      children: [
-                                        Text(
-                                          'تسجيل الدخول',
-                                          style: AppTextStyle.bold12.copyWith(
-                                            color: AppColors.primary,
-                                            decoration:
-                                                TextDecoration.underline,
-                                          ),
-                                        ),
-                                        const Gap(16),
-                                      ],
+                                    child: Text(
+                                      'تسجيل الدخول',
+                                      style: AppTextStyle.bold12.copyWith(
+                                        color: AppColors.primary,
+                                        decoration: TextDecoration.underline,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -150,23 +146,32 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                 onPressed: state.isBusy
                                     ? null
                                     : () async {
-                                        if (formKey.currentState!.validate()) {
-                                          log("true");
-                                          final isSeccess = await context
-                                              .read<AuthCubit>()
-                                              .requestChangePasswordOTP(
-                                                emailController.text,
-                                              );
-                                          if (isSeccess) {
-                                            AppNavigation.pushName(
-                                              context: context,
-                                              route: AppRoutes.otp,
-                                            );
-                                          }
-                                        }
+                                        // if (formKey.currentState!.validate()) {
+                                        //   log("true");
+                                        //   final result = await context
+                                        //       .read<AuthCubit>()
+                                        //       .requestChangePasswordOTP(
+                                        //         emailController.text,
+                                        //       );
+                                        //   if (result != null) {
+                                        //     AppNavigation.pushName(
+                                        //       context: context,
+                                        //       route: AppRoutes.otp,
+                                        //       argument: result,
+                                        //     );
+                                        //   }
+                                        // }
+                                        AppNavigation.pushName(
+                                          context: context,
+                                          route: AppRoutes.otp,
+                                          argument: SendOtpArguments(
+                                            email: "dfsfdsfsdf@gmail.com",
+                                            remainingSeconds: 10,
+                                          ),
+                                        );
                                       },
                                 child: const Text(
-                                  "تغيير كلمة المرور",
+                                  "إرسال رمز التحقق",
                                   style: AppTextStyle.semiBold18,
                                 ),
                               );

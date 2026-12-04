@@ -152,12 +152,12 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                                             AppNavigation.pushName(
                                               context: context,
                                               route: AppRoutes.otp,
-                                              argument:
-                                                  ResetPasswordOtpArguments(
-                                                    newPassword:
-                                                        newPasswordController
-                                                            .text,
-                                                  ),
+                                              // argument:
+                                              // ResetPasswordOtpArguments(
+                                              //   newPassword:
+                                              //       newPasswordController
+                                              //           .text,
+                                              // ),
                                             );
                                           }
                                         }
