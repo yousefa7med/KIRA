@@ -20,6 +20,8 @@ class Assets {
 
   static const String iconsList = "assets/icons/list.svg";
 
+  static const String iconsPlus = "assets/icons/plus.svg";
+
   static const String iconsTrue = "assets/icons/true.svg";
 
   static const String iconsUploadFile = "assets/icons/upload_file.svg";

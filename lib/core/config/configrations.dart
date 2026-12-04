@@ -59,7 +59,7 @@ class AppRouter {
 abstract class AppRoutes {
   static const String mainView = '/';
   static const String login = '/login';
-  static const String home = '/home';
+  static const String home = '/';
   static const String signupStep1 = '/signupStep1';
   static const String signupStep2 = '/signupStep2';
   static const String signupStep3 = '/signupStep3';
