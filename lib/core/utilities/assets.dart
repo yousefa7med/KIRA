@@ -2,6 +2,8 @@
 class Assets {
   Assets._();
   
+  static const String iconsArrowBack = "assets/icons/arrow_back.svg";
+
   static const String iconsArrowDown = "assets/icons/arrow_down.svg";
 
   static const String iconsArrowLeft = "assets/icons/arrow_left.svg";
@@ -25,6 +27,14 @@ class Assets {
   static const String iconsUploadImage = "assets/icons/upload_image.svg";
 
   static const String iconsX = "assets/icons/X.svg";
+
+  static const String illustrationsEmailIllustration = "assets/illustrations/email_illustration.svg";
+
+  static const String illustrationsOTPIllustration = "assets/illustrations/OTP_illustration.svg";
+
+  static const String illustrationsPasswordIllustration = "assets/illustrations/password_illustration.svg";
+
+  static const String logoGoogleIMG = "assets/logo/googleIMG.png";
 
   static const String logoKiraSymbol = "assets/logo/kira-symbol.svg";
 

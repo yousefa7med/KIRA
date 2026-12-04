@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class AppColors {
   static const primary = Color(0xff0B5C6B);
@@ -10,6 +10,7 @@ abstract class AppColors {
   static const success = Color(0xff1F7A4D);
   static const successTint = Color(0xffDDF0E4);
   static const warning = Color(0xffEEA52B);
+  static const warning2 = Color(0xffD48C11);
   static const warningTint = Color(0xffFEFCF5);
   static const error = Color(0xffB4232C);
   static const errorTint = Color(0xffF8DDDF);
@@ -21,5 +22,7 @@ abstract class AppColors {
   static const white = Color(0xffFAFEFF);
   static const background = Color(0xffFEFBF6);
   static const line = Color(0xffDDD2BF);
+  // static const Color snackBarDefault = Color(0xFF323232);
+
   // static const  r = Color(0xff);
 }
