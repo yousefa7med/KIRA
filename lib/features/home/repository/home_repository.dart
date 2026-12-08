@@ -1,0 +1,59 @@
+import 'package:dio/dio.dart';
+import 'package:kira/core/network/errors/failure.dart';
+import 'package:kira/core/network/helper/network_helper.dart';
+import 'package:kira/core/network/utils/result.dart';
+import 'package:kira/features/home/data/data_source/local_home_data_source.dart';
+import 'package:kira/features/home/data/data_source/remote_home_data_source.dart';
+import 'package:kira/features/home/data/models/report_details.dart';
+
+abstract class HomeRepository {
+  Future<Result<List<ReportDetails>>> getReportDetails();
+}
+
+class HomeRepositoryImp implements HomeRepository {
+  final RemoteHomeDataSource remoteDataSource;
+  final LocalHomeDataSource localDataSource;
+
+  HomeRepositoryImp({
+    required this.remoteDataSource,
+    required this.localDataSource,
+  });
+
+  @override
+  Future<Result<List<ReportDetails>>> getReportDetails() async {
+    Future<Result<List<ReportDetails>>> getLocalData({Failure? failure}) async {
+      final localResult = await localDataSource.getReportDetails();
+      if (localResult.isEmpty) {
+        return Error(
+          failure ??
+              const NetworkFailure(
+                'تعذر الاتصال بالسيرفر، تحقق من اتصال الإنترنت',
+              ),
+        );
+      } else {
+        return Success(localResult);
+      }
+    }
+
+    if (!await NetworkHelper.isConnected()) {
+      return await getLocalData();
+    }
+    try {
+      final result = await remoteDataSource.getReportDetails();
+      try {
+        await localDataSource.updateCache(result);
+      } catch (_) {}
+
+      return Success(result);
+    } on DioException catch (e) {
+      final failure = NetworkHelper.dioExceptionMapper(e);
+      switch (failure) {
+        case ServerFailure() || NetworkFailure():
+          return await getLocalData(failure: failure);
+
+        case ApiFailure() || AuthorizationFailure():
+          return Error(failure);
+      }
+    }
+  }
+}
