@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:kira/core/network/errors/failure.dart';
-import 'package:kira/core/network/utils/result.dart';
 
 abstract class NetworkHelper {
   static Future<bool> isConnected() async {

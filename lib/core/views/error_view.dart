@@ -1,14 +1,37 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:kira/core/network/errors/failure.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
 import 'package:kira/core/widgets/app_buttons.dart';
 
-class NoInternetConnectionView extends StatelessWidget {
-  const NoInternetConnectionView({super.key, required this.onPressed});
+class ErrorView extends StatefulWidget {
+  const ErrorView({super.key, required this.onPressed, required this.failure});
   final void Function() onPressed;
+  final Failure failure;
+
+  @override
+  State<ErrorView> createState() => _ErrorViewState();
+}
+
+class _ErrorViewState extends State<ErrorView> {
+  late final String illustration;
+  @override
+  void initState() {
+    switch (widget.failure) {
+      case ServerFailure():
+        illustration = Assets.illustrationsServerError;
+      case NetworkFailure():
+        illustration = Assets.illustrationsNoInternetConnection;
+
+      default:
+        illustration = Assets.illustrationsError;
+    }
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -23,10 +46,10 @@ class NoInternetConnectionView extends StatelessWidget {
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(Assets.illustrationsNoInternetConnection),
+                    SvgPicture.asset(illustration),
                     const Gap(36),
                     Text(
-                      "لا يوجد اتصال بالانترنت",
+                      widget.failure.message,
                       style: AppTextStyle.semiBold24.copyWith(
                         color: AppColors.lightGrey,
                       ),
@@ -34,7 +57,7 @@ class NoInternetConnectionView extends StatelessWidget {
                   ],
                 ),
                 AppButtons(
-                  onPressed: onPressed,
+                  onPressed: widget.onPressed,
                   child: const Text(
                     "إعادة المحاولة",
                     style: AppTextStyle.semiBold20,

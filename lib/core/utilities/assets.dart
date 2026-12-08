@@ -32,11 +32,15 @@ class Assets {
 
   static const String illustrationsEmailIllustration = "assets/illustrations/email_illustration.svg";
 
+  static const String illustrationsError = "assets/illustrations/error.svg";
+
   static const String illustrationsNoInternetConnection = "assets/illustrations/no_internet_connection.svg";
 
   static const String illustrationsOTPIllustration = "assets/illustrations/OTP_illustration.svg";
 
   static const String illustrationsPasswordIllustration = "assets/illustrations/password_illustration.svg";
+
+  static const String illustrationsServerError = "assets/illustrations/server_error.svg";
 
   static const String logoGoogleIMG = "assets/logo/googleIMG.png";
 
