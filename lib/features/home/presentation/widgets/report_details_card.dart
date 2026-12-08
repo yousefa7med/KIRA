@@ -102,7 +102,7 @@ class ReportDetailsCard extends StatelessWidget {
         ),
         const Spacer(),
         Text(
-          _formatDate(details.date),
+          details.date,
           style: AppTextStyle.regular14.copyWith(color: AppColors.lightGrey),
           textAlign: TextAlign.right,
         ),
@@ -110,22 +110,22 @@ class ReportDetailsCard extends StatelessWidget {
     );
   }
 
-  String _formatDate(DateTime date) {
-    const months = [
-      'يناير',
-      'فبراير',
-      'مارس',
-      'أبريل',
-      'مايو',
-      'يونيو',
-      'يوليو',
-      'أغسطس',
-      'سبتمبر',
-      'أكتوبر',
-      'نوفمبر',
-      'ديسمبر',
-    ];
+  // String _formatDate(DateTime date) {
+  //   const months = [
+  //     'يناير',
+  //     'فبراير',
+  //     'مارس',
+  //     'أبريل',
+  //     'مايو',
+  //     'يونيو',
+  //     'يوليو',
+  //     'أغسطس',
+  //     'سبتمبر',
+  //     'أكتوبر',
+  //     'نوفمبر',
+  //     'ديسمبر',
+  //   ];
 
-    return '${months[date.month - 1]}-${date.year}';
-  }
+  //   return '${months[date.month - 1]}-${date.year}';
+  // }
 }
