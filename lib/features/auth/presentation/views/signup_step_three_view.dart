@@ -1,4 +1,18 @@
-import 'package:flutter/material.dart';
+import 'dart:developer';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:gap/gap.dart';
+import 'package:kira/core/navigations/navigations.dart';
+import 'package:kira/core/utilities/App_colors.dart';
+import 'package:kira/core/utilities/app_text_style.dart';
+import 'package:kira/core/utilities/assets.dart';
+import 'package:kira/core/widgets/app_buttons.dart';
+import 'package:kira/core/widgets/app_text_form_field.dart';
+import 'package:kira/features/auth/controller/cubit/auth_cubit.dart';
+import 'package:kira/features/auth/presentation/widgets/app_dropdown_menu.dart';
+import 'package:kira/features/auth/presentation/widgets/signup_page_indicator.dart';
 
 class SignupStepThreeView extends StatefulWidget {
   const SignupStepThreeView({super.key});
@@ -8,8 +22,235 @@ class SignupStepThreeView extends StatefulWidget {
 }
 
 class _SignupStepThreeViewState extends State<SignupStepThreeView> {
+  late final TextEditingController industrieController;
+  late final TextEditingController businessDomainController;
+  late final TextEditingController jobTitleController;
+  late final TextEditingController companyNameController;
+
+  late final GlobalKey<FormState> formKey;
+  List<String> industries = [
+    'التجارة والتجزئة',
+    'تجارة الجملة والتوزيع',
+    'التصنيع والصناعة',
+    'الأغذية والمشروبات',
+    'المطاعم والكافيهات',
+    'التجارة الإلكترونية',
+    'العقارات والإنشاءات',
+    'الرعاية الصحية',
+    'التعليم والتدريب',
+    'الخدمات المالية والمحاسبة',
+    'البنوك والتأمين',
+    'النقل والخدمات اللوجستية',
+    'السياحة والضيافة',
+    'الزراعة والإنتاج الحيواني',
+    'تكنولوجيا المعلومات والبرمجيات',
+    'التسويق والإعلان',
+    'الاستشارات وخدمات الأعمال',
+    'الطاقة والمرافق',
+    'الملابس والأزياء',
+    'السيارات وقطع الغيار',
+    'الأدوية والمستلزمات الطبية',
+    'الاتصالات',
+    'الخدمات المهنية',
+    'الخدمات الشخصية والمنزلية',
+    'الإعلام وصناعة المحتوى',
+    'الترفيه والرياضة',
+    'الاستيراد والتصدير',
+    'الموارد البشرية والتوظيف',
+  ];
+  List<String> businessDomains = [
+    'بيع الملابس والأزياء',
+    'بيع الأجهزة الإلكترونية',
+    'بيع الأثاث والمفروشات',
+    'بيع المواد الغذائية',
+    'بيع مستحضرات التجميل',
+    'بيع الأدوات المنزلية',
+    'بيع مواد البناء',
+    'بيع قطع غيار السيارات',
+    'تجارة المنتجات بالجملة',
+    'التجارة الإلكترونية',
+    'إدارة المتاجر والسلاسل التجارية',
+    'تصنيع المنتجات الغذائية',
+    'تصنيع الملابس والمنسوجات',
+    'تصنيع الأثاث',
+    'الصناعات الكيميائية',
+    'المقاولات والتطوير العقاري',
+    'إدارة وتأجير العقارات',
+    'المطاعم والوجبات السريعة',
+    'الكافيهات والمشروبات',
+    'الفنادق والإقامة',
+    'السياحة وتنظيم الرحلات',
+    'الشحن والتوصيل',
+    'النقل والتخزين',
+    'الخدمات الطبية والعيادات',
+    'الصيدليات',
+    'المعامل والتحاليل الطبية',
+    'التعليم المدرسي',
+    'التدريب والكورسات',
+    'الخدمات المحاسبية',
+    'الخدمات القانونية',
+    'الاستشارات الإدارية',
+    'تطوير البرمجيات والتطبيقات',
+    'خدمات التسويق الرقمي',
+    'إدارة وسائل التواصل الاجتماعي',
+    'الإنتاج الإعلامي والتصميم',
+    'الاستيراد والتصدير',
+    'الزراعة والمحاصيل',
+    'تربية المواشي والدواجن',
+  ];
+  @override
+  void initState() {
+    final user = context.read<AuthCubit>().user!;
+    industrieController = TextEditingController(text: user.industry);
+    businessDomainController = TextEditingController(text: user.businessDomain);
+    jobTitleController = TextEditingController(text: user.jobTitle);
+    companyNameController = TextEditingController(text: user.companyName);
+
+    formKey = GlobalKey<FormState>();
+
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    industrieController.dispose();
+    businessDomainController.dispose();
+    companyNameController.dispose();
+    jobTitleController.dispose();
+
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return GestureDetector(
+      onTap: () => FocusScope.of(context).unfocus(),
+
+      child: Scaffold(
+        body: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constrains) {
+              return SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constrains.maxHeight),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Form(
+                          key: formKey,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Gap(8),
+                              const SignupPageIndicator(stage: 3),
+                              const Gap(24),
+                              IconButton(
+                                onPressed: () {
+                                  AppNavigation.pop(context);
+                                },
+                                icon: SvgPicture.asset(
+                                  Assets.iconsArrowBack,
+                                  height: 28,
+                                ),
+                              ),
+                              const Gap(12),
+                              const Text(
+                                "خلّينا نتعرف عليك أكتر.",
+                                style: AppTextStyle.bold28,
+                              ),
+                              const Gap(6),
+                              const Text(
+                                "معلومات بسيطة تساعدنا نقدم لك تحليلات تناسب طبيعة عملك.",
+                                style: AppTextStyle.regular16,
+                              ),
+                              const Gap(30),
+                              Text(
+                                "مجال العمل",
+                                style: AppTextStyle.semiBold20.copyWith(
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                              const Gap(4),
+                              AppDropDownMenu(
+                                items: industries,
+                                hintText: "مجال العمل (Industry)",
+                                controller: industrieController,
+                              ),
+                              const Gap(6),
+                              Text(
+                                "النشاط التجاري",
+                                style: AppTextStyle.semiBold20.copyWith(
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                              const Gap(4),
+                              AppDropDownMenu(
+                                items: businessDomains,
+                                hintText: "النشاط التجاري (Business Domain)",
+                                controller: businessDomainController,
+                              ),
+                              const Gap(6),
+                              Text(
+                                "المسمي الوظيفي",
+                                style: AppTextStyle.semiBold20.copyWith(
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                              const Gap(4),
+                              AppTextFormField(
+                                label: "المسمي الوظيفي",
+                                controller: jobTitleController,
+                              ),
+                              const Gap(6),
+                              Text(
+                                "الشركة",
+                                style: AppTextStyle.semiBold20.copyWith(
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                              const Gap(4),
+                              AppTextFormField(
+                                label: "اسم الشركة",
+                                controller: companyNameController,
+                              ),
+                              const Gap(56),
+                            ],
+                          ),
+                        ),
+                        Column(
+                          children: [
+                            AppButtons(
+                              child: const Text(
+                                "التالي",
+                                style: AppTextStyle.semiBold18,
+                              ),
+                              onPressed: () {
+                                log(industrieController.text);
+                                log(jobTitleController.text);
+
+                                context.read<AuthCubit>().user = context
+                                    .read<AuthCubit>()
+                                    .user!
+                                    .copyWith(
+                                      jobTitle: jobTitleController.text,
+                                      companyName: companyNameController.text,
+                                    );
+                              },
+                            ),
+                            const Gap(100),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
   }
 }
