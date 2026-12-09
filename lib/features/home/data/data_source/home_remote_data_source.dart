@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:kira/features/home/data/data_source/abs_home_data_source.dart';
+import 'package:kira/features/home/data/data_source/home_data_source_abs.dart';
 import 'package:kira/features/home/data/models/report_details.dart';
 
-class RemoteHomeDataSource implements AbsHomeDataSource {
+class HomeRemoteDataSource implements HomeDataSourceAbs {
   final Dio dio;
 
-  RemoteHomeDataSource({required this.dio});
+  HomeRemoteDataSource({required this.dio});
 
   @override
   Future<List<ReportDetails>> getReportDetails(String userId) async {

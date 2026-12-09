@@ -1,7 +1,5 @@
 import 'dart:developer';
 
-import 'package:dio/dio.dart';
-import 'package:kira/core/cache_services/object_box/object_box_service.dart';
 import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/di/di.dart';
 import 'package:kira/features/auth/presentation/flow/auth_flow.dart';
@@ -9,10 +7,7 @@ import 'package:kira/features/auth/presentation/views/change_password_view.dart'
 import 'package:kira/features/auth/presentation/views/reset_password_view.dart';
 import 'package:kira/features/auth/presentation/views/otp_view.dart';
 import 'package:kira/features/home/controller/cubit/home_cubit.dart';
-import 'package:kira/features/home/data/data_source/local_home_data_source.dart';
-import 'package:kira/features/home/data/data_source/remote_home_data_source.dart';
 import 'package:kira/features/home/presentation/views/home_view.dart';
-import 'package:kira/features/home/repository/home_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kira/core/transitions/page_route_builder_method.dart';
@@ -44,14 +39,7 @@ abstract class AppRouter {
         return pageRouteBuilderMethod(
           settings: settings,
           pageBuilder: (context, animation, secondaryAnimation) => BlocProvider(
-            create: (context) => HomeCubit(
-              homeRepo: HomeRepositoryImp(
-                remoteDataSource: RemoteHomeDataSource(dio: Dio()),
-                localDataSource: LocalHomeDataSource(
-                  objectBox: ObjectBoxService(),
-                ),
-              ),
-            )..getReportDetails(""),
+            create: (context) => getIt<HomeCubit>()..getReportDetails(""),
             child: const HomeView(),
           ),
         );

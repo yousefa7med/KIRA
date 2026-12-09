@@ -2,8 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:kira/core/network/errors/failure.dart';
 import 'package:kira/core/network/helper/network_helper.dart';
 import 'package:kira/core/network/utils/result.dart';
-import 'package:kira/features/home/data/data_source/local_home_data_source.dart';
-import 'package:kira/features/home/data/data_source/remote_home_data_source.dart';
+import 'package:kira/features/home/data/data_source/home_local_data_source.dart';
+import 'package:kira/features/home/data/data_source/home_remote_data_source.dart';
 import 'package:kira/features/home/data/models/report_details.dart';
 
 abstract class HomeRepository {
@@ -11,8 +11,8 @@ abstract class HomeRepository {
 }
 
 class HomeRepositoryImp implements HomeRepository {
-  final RemoteHomeDataSource remoteDataSource;
-  final LocalHomeDataSource localDataSource;
+  final HomeRemoteDataSource remoteDataSource;
+  final HomeLocalDataSource localDataSource;
 
   HomeRepositoryImp({
     required this.remoteDataSource,
