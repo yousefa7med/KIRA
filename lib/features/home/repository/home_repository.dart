@@ -7,7 +7,7 @@ import 'package:kira/features/home/data/data_source/remote_home_data_source.dart
 import 'package:kira/features/home/data/models/report_details.dart';
 
 abstract class HomeRepository {
-  Future<Result<List<ReportDetails>>> getReportDetails();
+  Future<Result<List<ReportDetails>>> getReportDetails(String userId);
 }
 
 class HomeRepositoryImp implements HomeRepository {
@@ -20,9 +20,9 @@ class HomeRepositoryImp implements HomeRepository {
   });
 
   @override
-  Future<Result<List<ReportDetails>>> getReportDetails() async {
+  Future<Result<List<ReportDetails>>> getReportDetails(String userId) async {
     Future<Result<List<ReportDetails>>> getLocalData({Failure? failure}) async {
-      final localResult = await localDataSource.getReportDetails();
+      final localResult = await localDataSource.getReportDetails(userId);
       if (localResult.isEmpty) {
         return Error(
           failure ??
@@ -39,9 +39,9 @@ class HomeRepositoryImp implements HomeRepository {
       return await getLocalData();
     }
     try {
-      final result = await remoteDataSource.getReportDetails();
+      final result = await remoteDataSource.getReportDetails(userId);
       try {
-        await localDataSource.updateCache(result);
+        localDataSource.updateCache(result);
       } catch (_) {}
 
       return Success(result);

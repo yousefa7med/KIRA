@@ -1,0 +1,64 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:594774860027294771",
+      "lastPropertyId": "7:731414347064329128",
+      "name": "ReportDetails",
+      "properties": [
+        {
+          "id": "1:8334090641091325107",
+          "name": "userId",
+          "indexId": "1:2891271710631812980",
+          "type": 9,
+          "flags": 2048
+        },
+        {
+          "id": "2:5691285563025984111",
+          "name": "title",
+          "type": 9
+        },
+        {
+          "id": "3:5406147878058690646",
+          "name": "fileName",
+          "type": 9
+        },
+        {
+          "id": "4:1701293349931239188",
+          "name": "date",
+          "type": 9
+        },
+        {
+          "id": "5:776072045974171199",
+          "name": "isCompleted",
+          "type": 1
+        },
+        {
+          "id": "6:6587536979034419541",
+          "name": "reportId",
+          "type": 9
+        },
+        {
+          "id": "7:731414347064329128",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "1:594774860027294771",
+  "lastIndexId": "1:2891271710631812980",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

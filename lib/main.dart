@@ -1,10 +1,15 @@
 import 'package:flutter_country_selector/flutter_country_selector.dart';
+import 'package:kira/core/cache_services/object_box/object_box_service.dart';
 import 'package:kira/core/config/configrations.dart';
 import 'package:kira/core/utilities/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final objectBoxServices = ObjectBoxService();
+  await objectBoxServices.init();
   runApp(const Kira());
 }
 

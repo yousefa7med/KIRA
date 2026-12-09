@@ -42,7 +42,7 @@ class HomeView extends StatelessWidget {
             case HomeConnectionError():
               return ErrorView(
                 onPressed: () async {
-                  await context.read<HomeCubit>().getReportDetails();
+                  await context.read<HomeCubit>().getReportDetails("");
                 },
                 failure: state.failure,
               );

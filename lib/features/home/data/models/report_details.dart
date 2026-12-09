@@ -1,5 +1,11 @@
+import 'package:objectbox/objectbox.dart';
+
+@Entity()
 class ReportDetails {
-  final String userId;
+  @Id()
+  int id = 0;
+  @Index()
+  String userId;
 
   final String title;
   final String fileName;

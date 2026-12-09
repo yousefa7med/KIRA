@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kira/core/cache_services/object_box/object_box_service.dart';
 import 'package:kira/features/home/controller/cubit/home_cubit.dart';
 import 'package:kira/features/home/data/data_source/local_home_data_source.dart';
 import 'package:kira/features/home/data/data_source/remote_home_data_source.dart';
@@ -34,9 +35,11 @@ class AppRouter {
             create: (context) => HomeCubit(
               homeRepo: HomeRepositoryImp(
                 remoteDataSource: RemoteHomeDataSource(dio: Dio()),
-                localDataSource: LocalHomeDataSource(),
+                localDataSource: LocalHomeDataSource(
+                  objectBox: ObjectBoxService(),
+                ),
               ),
-            )..getReportDetails(),
+            )..getReportDetails(""),
             child: const HomeView(),
           ),
         );

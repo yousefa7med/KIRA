@@ -11,9 +11,9 @@ class HomeCubit extends Cubit<HomeState> {
 
   final HomeRepository _homeRepo;
 
-  Future<void> getReportDetails() async {
+  Future<void> getReportDetails(String userId) async {
     emit(ReportDetailsLoading());
-    final result = await _homeRepo.getReportDetails();
+    final result = await _homeRepo.getReportDetails(userId);
     switch (result) {
       case Success():
         emit(ReportDetailsSuccess(reports: result.data));
