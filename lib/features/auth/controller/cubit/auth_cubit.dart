@@ -1,7 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/network/utils/result.dart';
-import 'package:kira/features/auth/data/models/signup_model.dart';
+import 'package:kira/features/auth/data/models/login_params.dart';
+import 'package:kira/features/auth/data/models/signup_params.dart';
 import 'package:kira/features/auth/repository/auth_repository.dart';
 
 part 'auth_state.dart';
@@ -10,10 +11,10 @@ class AuthCubit extends Cubit<AuthState> {
   final AuthRepository _authRepository;
 
   AuthCubit({required this._authRepository}) : super(AuthInitial());
-  late SignUpModel? user;
-  Future<bool> login(String email, String password) async {
+  late SignupParams? signupParams;
+  Future<bool> login(LoginParams params) async {
     emit(AuthActionState(activeAction: AuthAction.login));
-    final result = await _authRepository.login(email, password);
+    final result = await _authRepository.login(params);
     switch (result) {
       case Success():
         emit(AuthActionState(activeAction: AuthAction.idle));
@@ -31,7 +32,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<bool> signup() async {
     emit(AuthActionState(activeAction: AuthAction.signup));
-    final result = await _authRepository.signup(user!);
+    final result = await _authRepository.signup(signupParams!);
     switch (result) {
       case Success():
         emit(AuthActionState(activeAction: AuthAction.idle));

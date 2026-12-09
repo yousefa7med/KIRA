@@ -100,7 +100,7 @@ class _SignupStepThreeViewState extends State<SignupStepThreeView> {
   ];
   @override
   void initState() {
-    final user = context.read<AuthCubit>().user!;
+    final user = context.read<AuthCubit>().signupParams!;
     industrieController = TextEditingController(text: user.industry);
     businessDomainController = TextEditingController(text: user.businessDomain);
     jobTitleController = TextEditingController(text: user.jobTitle);
@@ -230,9 +230,9 @@ class _SignupStepThreeViewState extends State<SignupStepThreeView> {
                                 log(industrieController.text);
                                 log(jobTitleController.text);
 
-                                context.read<AuthCubit>().user = context
+                                context.read<AuthCubit>().signupParams = context
                                     .read<AuthCubit>()
-                                    .user!
+                                    .signupParams!
                                     .copyWith(
                                       jobTitle: jobTitleController.text,
                                       companyName: companyNameController.text,

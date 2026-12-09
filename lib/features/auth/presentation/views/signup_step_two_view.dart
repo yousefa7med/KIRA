@@ -155,9 +155,11 @@ class _SignupStepTwoViewState extends State<SignupStepTwoView> {
                                       if (formKey.currentState!.validate() &&
                                           validateBirthDate(context) &&
                                           validateInterests(context)) {
-                                        context.read<AuthCubit>().user = context
+                                        context
                                             .read<AuthCubit>()
-                                            .user!
+                                            .signupParams = context
+                                            .read<AuthCubit>()
+                                            .signupParams!
                                             .copyWith(
                                               phoneNumber: phoneController.value
                                                   .toString(),
@@ -190,7 +192,7 @@ class _SignupStepTwoViewState extends State<SignupStepTwoView> {
   }
 
   bool validateBirthDate(BuildContext context) {
-    final birthDate = context.read<AuthCubit>().user!.birthDate;
+    final birthDate = context.read<AuthCubit>().signupParams!.birthDate;
     if (birthDate.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("ادخال تاريخ الميلاد مطلوب")),
@@ -201,7 +203,7 @@ class _SignupStepTwoViewState extends State<SignupStepTwoView> {
   }
 
   bool validateInterests(BuildContext context) {
-    final interests = context.read<AuthCubit>().user!.interests;
+    final interests = context.read<AuthCubit>().signupParams!.interests;
     if (interests.isEmpty) {
       ScaffoldMessenger.of(
         context,

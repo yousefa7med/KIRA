@@ -1,14 +1,15 @@
 import 'package:dio/dio.dart';
 import 'package:kira/core/network/api_endpoints.dart';
-import 'package:kira/features/auth/data/models/signup_model.dart';
+import 'package:kira/features/auth/data/models/login_params.dart';
+import 'package:kira/features/auth/data/models/signup_params.dart';
 
 abstract class AuthRemoteDataSource {
   final Dio dio;
 
   AuthRemoteDataSource({required this.dio});
 
-  Future<Map<String, dynamic>> login(String email, String password);
-  Future<Map<String, dynamic>> signup(SignUpModel user);
+  Future<Map<String, dynamic>> login(LoginParams params);
+  Future<Map<String, dynamic>> signup(SignupParams user);
   Future<Map<String, dynamic>> requestChangePasswordOTP(String email);
   Future<Map<String, dynamic>> resendOtp(String email);
   // Future<Map<String, dynamic>> changePassword(String email);
@@ -25,14 +26,8 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
   AuthRemoteDataSourceImp({required this.dio});
 
   @override
-  Future<Map<String, dynamic>> login(String email, String password) async {
-    final requestBody = {
-      "emailOrPhoneNumber": email,
-      "password": password,
-      "rememberMe": true,
-    };
-
-    final response = await dio.post(ApiEndpoints.login, data: requestBody);
+  Future<Map<String, dynamic>> login(LoginParams params) async {
+    final response = await dio.post(ApiEndpoints.login, data: params.toJson());
     return response.data;
   }
 
@@ -43,8 +38,8 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
   //  Future<Map<String, dynamic>> registerWithGoogle()async {}
 
   @override
-  Future<Map<String, dynamic>> signup(SignUpModel user) async {
-    final response = await dio.post(ApiEndpoints.register, data: user.toJson());
+  Future<Map<String, dynamic>> signup(SignupParams params) async {
+    final response = await dio.post(ApiEndpoints.register, data: params.toJson());
     return response.data;
   }
 

@@ -5,11 +5,12 @@ import 'package:kira/core/network/errors/failure.dart';
 import 'package:kira/core/network/helper/network_helper.dart';
 import 'package:kira/core/network/utils/result.dart';
 import 'package:kira/features/auth/data/data_source/auth_remote_data_source.dart';
-import 'package:kira/features/auth/data/models/signup_model.dart';
+import 'package:kira/features/auth/data/models/login_params.dart';
+import 'package:kira/features/auth/data/models/signup_params.dart';
 
 abstract class AuthRepository {
-  Future<Result<Map<String, dynamic>>> login(String email, String password);
-  Future<Result<Map<String, dynamic>>> signup(SignUpModel user);
+  Future<Result<Map<String, dynamic>>> login(LoginParams params);
+  Future<Result<Map<String, dynamic>>> signup(SignupParams user);
   Future<Result<SendOtpArguments>> requestChangePasswordOTP(String email);
   Future<Result<int>> resendOtp(String email);
   Future<Result<String>> verifyOtp(String email, String otpCode);
@@ -23,12 +24,9 @@ class AuthRepositoryImp implements AuthRepository {
 
   AuthRepositoryImp({required this.dataSource});
   @override
-  Future<Result<Map<String, dynamic>>> login(
-    String email,
-    String password,
-  ) async {
+  Future<Result<Map<String, dynamic>>> login(LoginParams params) async {
     try {
-      final response = await dataSource.login(email, password);
+      final response = await dataSource.login(params);
       return Success(response);
     } on DioException catch (e) {
       return Error(NetworkHelper.dioExceptionMapper(e));
@@ -38,9 +36,9 @@ class AuthRepositoryImp implements AuthRepository {
   }
 
   @override
-  Future<Result<Map<String, dynamic>>> signup(SignUpModel user) async {
+  Future<Result<Map<String, dynamic>>> signup(SignupParams params) async {
     try {
-      final response = await dataSource.signup(user);
+      final response = await dataSource.signup(params);
       return Success(response);
     } on DioException catch (e) {
       return Error(NetworkHelper.dioExceptionMapper(e));

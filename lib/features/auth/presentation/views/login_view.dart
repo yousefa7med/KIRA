@@ -1,5 +1,6 @@
 import 'package:kira/core/utilities/app_validators.dart';
-import 'package:kira/features/auth/data/models/signup_model.dart';
+import 'package:kira/features/auth/data/models/login_params.dart';
+import 'package:kira/features/auth/data/models/signup_params.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -163,12 +164,15 @@ class _LoginViewState extends State<LoginView> {
                                         : () async {
                                             if (formKey.currentState!
                                                 .validate()) {
+                                              final params = LoginParams(
+                                                email: emailController.text,
+                                                password:
+                                                    passwordController.text,
+                                                rememberMe: true,
+                                              );
                                               final isSeccess = await context
                                                   .read<AuthCubit>()
-                                                  .login(
-                                                    emailController.text,
-                                                    passwordController.text,
-                                                  );
+                                                  .login(params);
                                               isSeccess
                                                   ? {
                                                       FocusScope.of(
@@ -212,19 +216,23 @@ class _LoginViewState extends State<LoginView> {
                                                 isSeccess
                                                     ? {
                                                         context
-                                                            .read<AuthCubit>()
-                                                            .user = SignUpModel(
-                                                          username: '',
-                                                          email: '',
-                                                          password: '',
-                                                          phoneNumber: '',
-                                                          birthDate: '',
-                                                          interests: [],
-                                                          industry: '',
-                                                          businessDomain: '',
-                                                          jobTitle: '',
-                                                          companyName: '',
-                                                        ),
+                                                                .read<
+                                                                  AuthCubit
+                                                                >()
+                                                                .signupParams =
+                                                            SignupParams(
+                                                              username: '',
+                                                              email: '',
+                                                              password: '',
+                                                              phoneNumber: '',
+                                                              birthDate: '',
+                                                              interests: [],
+                                                              industry: '',
+                                                              businessDomain:
+                                                                  '',
+                                                              jobTitle: '',
+                                                              companyName: '',
+                                                            ),
                                                         FocusScope.of(
                                                           context,
                                                         ).unfocus(),
@@ -267,7 +275,9 @@ class _LoginViewState extends State<LoginView> {
 
                               GestureDetector(
                                 onTap: () {
-                                  context.read<AuthCubit>().user = SignUpModel(
+                                  context
+                                      .read<AuthCubit>()
+                                      .signupParams = SignupParams(
                                     username: '',
                                     email: '',
                                     password: '',

@@ -30,12 +30,16 @@ class _MultiChoiceChipsState extends State<MultiChoiceChips> {
     if (selectedList[index]) {
       setState(() {
         selectedList[index] = false;
-        context.read<AuthCubit>().user!.interests.remove(widget.options[index]);
+        context.read<AuthCubit>().signupParams!.interests.remove(
+          widget.options[index],
+        );
       });
     } else {
       setState(() {
         selectedList[index] = true;
-        context.read<AuthCubit>().user!.interests.add(widget.options[index]);
+        context.read<AuthCubit>().signupParams!.interests.add(
+          widget.options[index],
+        );
       });
     }
   }

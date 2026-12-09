@@ -26,7 +26,7 @@ class _AppDatePickerState extends State<AppDatePicker> {
     setState(() {
       pickedDate = date;
     });
-    context.read<AuthCubit>().user = context.read<AuthCubit>().user!.copyWith(
+    context.read<AuthCubit>().signupParams = context.read<AuthCubit>().signupParams!.copyWith(
       birthDate: date.toString(),
     );
   }

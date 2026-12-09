@@ -1,4 +1,4 @@
-class SignUpModel {
+class SignupParams {
   final String username;
   final String email;
   final String password;
@@ -9,7 +9,7 @@ class SignUpModel {
   final String businessDomain;
   final String jobTitle;
   final String companyName;
-  SignUpModel({
+  SignupParams({
     required this.username,
     required this.email,
     required this.password,
@@ -22,7 +22,7 @@ class SignUpModel {
     required this.companyName,
   });
 
-  SignUpModel copyWith({
+  SignupParams copyWith({
     String? username,
     String? email,
     String? password,
@@ -33,7 +33,7 @@ class SignUpModel {
     String? businessDomain,
     String? jobTitle,
     String? companyName,
-  }) => SignUpModel(
+  }) => SignupParams(
     username: username ?? this.username,
     email: email ?? this.email,
     password: password ?? this.password,
