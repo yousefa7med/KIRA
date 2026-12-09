@@ -10,7 +10,7 @@ class RemoteHomeDataSource implements AbsHomeDataSource {
   @override
   Future<List<ReportDetails>> getReportDetails() async {
     // final response = await dio.get("path");
-    final List<ReportDetails> reportList = [];
+    // final List<ReportDetails> reportList = [];
 
     // for (var report in response.data["reports"]) {
     //   reportList.add(ReportDetails.fromJson(report));

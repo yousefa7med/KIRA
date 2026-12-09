@@ -12,21 +12,8 @@ import 'package:kira/features/home/presentation/widgets/new_analysis_button.dart
 import 'package:kira/features/home/presentation/widgets/report_details_card.dart';
 import 'package:material_ui/material_ui.dart';
 
-class HomeView extends StatefulWidget {
+class HomeView extends StatelessWidget {
   const HomeView({super.key});
-
-  @override
-  State<HomeView> createState() => _HomeViewState();
-}
-
-class _HomeViewState extends State<HomeView> {
-  @override
-  initState() {
-    if (context.mounted) {
-      context.read<HomeCubit>().getReportDetails();
-    }
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {

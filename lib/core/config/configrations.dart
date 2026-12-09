@@ -36,7 +36,7 @@ class AppRouter {
                 remoteDataSource: RemoteHomeDataSource(dio: Dio()),
                 localDataSource: LocalHomeDataSource(),
               ),
-            ),
+            )..getReportDetails(),
             child: const HomeView(),
           ),
         );
