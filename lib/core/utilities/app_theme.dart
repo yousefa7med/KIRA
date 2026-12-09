@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 
 abstract class AppTheme {
@@ -22,12 +22,39 @@ abstract class AppTheme {
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        disabledForegroundColor: AppColors.primary,
+        // disabledBackgroundColor: AppColors.accent,
         backgroundColor: AppColors.primary,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadiusGeometry.circular(8),
         ),
         foregroundColor: AppColors.white,
       ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style:
+          OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            disabledForegroundColor: AppColors.lightGrey,
+            backgroundColor: AppColors.white,
+
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
+            ),
+          ).copyWith(
+            side: WidgetStateProperty.resolveWith((states) {
+              if (states.contains(WidgetState.disabled)) {
+                return const BorderSide(color: AppColors.lightGrey, width: 1.5);
+              }
+
+              return const BorderSide(
+                color: AppColors.primary,
+                width: 2.5,
+                strokeAlign: 0,
+              );
+            }),
+          ),
     ),
     appBarTheme: const AppBarTheme(
       backgroundColor: AppColors.background,

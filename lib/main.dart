@@ -1,9 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_country_selector/flutter_country_selector.dart';
+import 'package:kira/core/cache_services/object_box/object_box_service.dart';
 import 'package:kira/core/config/configrations.dart';
 import 'package:kira/core/utilities/app_theme.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final objectBoxServices = ObjectBoxService();
+  await objectBoxServices.init();
   runApp(const Kira());
 }
 
@@ -13,18 +19,29 @@ class Kira extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      builder: (context, child) {
+        // !temp!
+        return MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.noScaling),
+          child: child!,
+        );
+      },
       locale: const Locale('ar'),
-
+      debugShowCheckedModeBanner: false,
       supportedLocales: const [Locale('ar')],
 
       localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+        ...PhoneFieldLocalization.delegates,
+        CountrySelectorLocalization.delegate,
       ],
+
       themeMode: ThemeMode.light,
       theme: AppTheme.lightTheme,
       onGenerateRoute: AppRouter.generateRoute,
+      initialRoute: AppRoutes.home,
     );
   }
 }
