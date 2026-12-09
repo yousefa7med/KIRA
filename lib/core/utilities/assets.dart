@@ -34,6 +34,8 @@ class Assets {
 
   static const String illustrationsError = "assets/illustrations/error.svg";
 
+  static const String illustrationsNoData = "assets/illustrations/no_data.svg";
+
   static const String illustrationsNoInternetConnection = "assets/illustrations/no_internet_connection.svg";
 
   static const String illustrationsOTPIllustration = "assets/illustrations/OTP_illustration.svg";

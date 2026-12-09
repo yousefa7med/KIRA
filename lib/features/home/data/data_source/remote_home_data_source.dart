@@ -9,37 +9,79 @@ class RemoteHomeDataSource implements AbsHomeDataSource {
 
   @override
   Future<List<ReportDetails>> getReportDetails() async {
-    final response = await dio.get("path");
+    // final response = await dio.get("path");
     final List<ReportDetails> reportList = [];
 
     // for (var report in response.data["reports"]) {
     //   reportList.add(ReportDetails.fromJson(report));
     // }
-
+    // return [];
     return [
       ReportDetails(
-        title: "sales data",
+        title: "بيانات المبيعات",
         fileName: "fileName.csv",
         date: "6.اكتوبر",
         isCompleted: true,
         reportId: "reportId",
       ),
       ReportDetails(
-        title: "sales data",
+        title: "بيانات المبيعات",
+        fileName: "fileName.csv",
+        date: "6.اكتوبر",
+        isCompleted: false,
+        reportId: "reportId",
+      ),
+      ReportDetails(
+        title: "بيانات المبيعات",
         fileName: "fileName.csv",
         date: "6.اكتوبر",
         isCompleted: true,
         reportId: "reportId",
       ),
       ReportDetails(
-        title: "sales data",
+        title: "بيانات المبيعات",
+        fileName: "fileName.csv",
+        date: "6.اكتوبر",
+        isCompleted: false,
+        reportId: "reportId",
+      ),
+      ReportDetails(
+        title: "بيانات المبيعات",
         fileName: "fileName.csv",
         date: "6.اكتوبر",
         isCompleted: true,
         reportId: "reportId",
       ),
       ReportDetails(
-        title: "sales data",
+        title: "بيانات المبيعات",
+        fileName: "fileName.csv",
+        date: "6.اكتوبر",
+        isCompleted: false,
+        reportId: "reportId",
+      ),
+      ReportDetails(
+        title: "بيانات المبيعات",
+        fileName: "fileName.csv",
+        date: "6.اكتوبر",
+        isCompleted: true,
+        reportId: "reportId",
+      ),
+      ReportDetails(
+        title: "بيانات المبيعات",
+        fileName: "fileName.csv",
+        date: "6.اكتوبر",
+        isCompleted: false,
+        reportId: "reportId",
+      ),
+      ReportDetails(
+        title: "بيانات المبيعات",
+        fileName: "fileName.csv",
+        date: "6.اكتوبر",
+        isCompleted: true,
+        reportId: "reportId",
+      ),
+      ReportDetails(
+        title: "بيانات المبيعات",
         fileName: "fileName.csv",
         date: "6.اكتوبر",
         isCompleted: true,
