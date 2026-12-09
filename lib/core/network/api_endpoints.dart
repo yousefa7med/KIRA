@@ -1,10 +1,10 @@
 abstract class ApiEndpoints {
-  static const register = '/register';
-  static const verifyEmail = '/verify-email';
-  static const resendOTP = '/resend-verification-otp';
-  static const refreshToken = "/refresh-token";
-  static const forgetPassword = "/forget-password";
-  static const login = '/login';
-  static const validateOTP = "/validate-otp";
-  static const resetPassword = '/reset-password';
+  static const register = '/api/account/register';
+  static const verifyEmail = '/api/account/verify-email';
+  static const resendOTP = '/api/account/resend-verification-otp';
+  static const refreshToken = "/api/account/refresh-token";
+  static const forgetPassword = "/api/account/forget-password";
+  static const login = '/api/account/login';
+  static const validateOTP = "/api/account/validate-otp";
+  static const resetPassword = '/api/account/reset-password';
 }
