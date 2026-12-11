@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:kira/core/cache_services/secure_storage/secure_storage_key.dart';
@@ -51,8 +53,8 @@ class DioClient {
           //     // );
           //     token = refreshTokenModel.accessToken;
           //   }
-            // options.headers['Authorization'] = 'Bearer $token';
-        //   }
+          // options.headers['Authorization'] = 'Bearer $token';
+          //   }
           handler.next(options);
         },
         onResponse: (response, handler) {
@@ -73,7 +75,7 @@ class DioClient {
           responseHeader: false,
           responseBody: true,
           error: true,
-          logPrint: (object) => debugPrint(object.toString()),
+          logPrint: (object) => log(object.toString()),
         ),
       );
     }
