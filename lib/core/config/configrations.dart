@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/di/di.dart';
 import 'package:kira/features/auth/presentation/views/change_password_view.dart';
 import 'package:kira/features/auth/presentation/views/reset_password_view.dart';
@@ -62,14 +61,25 @@ abstract class AppRouter {
           GoRoute(
             name: AppRoutesNames.resetPassword,
             path: AppRoutes.resetPassword,
-            builder: (context, state) => const ResetPasswordView(),
+            builder: (context, state) {
+              final extra = state.extra as Map<String, String>;
+
+              return ResetPasswordView(
+                email: extra["email"]!,
+                resetToken: extra["resetToken"]!,
+              );
+            },
           ),
           GoRoute(
             name: AppRoutesNames.otp,
             path: AppRoutes.otp,
             builder: (context, state) {
-              final arguments = state.extra as SendOtpArguments;
-              return OtpView(arguments: arguments);
+              final extra = state.extra as Map<String, dynamic>;
+
+              return OtpView(
+                arguments: extra["otpResponse"],
+                email: extra["email"],
+              );
             },
           ),
         ],

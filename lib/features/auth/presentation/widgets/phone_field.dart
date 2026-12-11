@@ -56,6 +56,7 @@ class _AppPhoneFieldState extends State<AppPhoneField> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: PhoneFormField(
+        keyboardType: TextInputType.phone,
         controller: _controller,
         enabled: widget.enabled,
 

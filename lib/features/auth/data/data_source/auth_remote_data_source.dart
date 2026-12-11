@@ -42,6 +42,7 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
 
   @override
   Future<String> signup(SignupParams params) async {
+    print(params.toJson());
     final response = await dio.post(
       ApiEndpoints.register,
       data: params.toJson(),

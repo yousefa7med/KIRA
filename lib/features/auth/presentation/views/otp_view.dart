@@ -5,21 +5,32 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kira/core/config/arguments/send_otp_arguments.dart';
+import 'package:kira/core/config/configrations.dart';
+import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
 import 'package:kira/core/widgets/app_buttons.dart';
 import 'package:kira/features/auth/controller/cubit/auth_cubit.dart';
+import 'package:kira/features/auth/data/models/paramaters/validate_otp_params.dart';
+import 'package:kira/features/auth/data/models/response/otp_request_response.dart';
 import 'package:kira/features/auth/presentation/widgets/otp_field.dart';
 import 'package:material_ui/material_ui.dart';
 
-class OtpView extends StatelessWidget {
-  const OtpView({super.key, required this.arguments});
-  final SendOtpArguments arguments;
+class OtpView extends StatefulWidget {
+  const OtpView({super.key, required this.arguments, required this.email});
+  final OtpRequestResponse arguments;
+  final String email;
+
+  @override
+  State<OtpView> createState() => _OtpViewState();
+}
+
+class _OtpViewState extends State<OtpView> {
+  String code = "";
   @override
   Widget build(BuildContext context) {
-    log(arguments.remainingSeconds.toString());
+    log(widget.arguments.retryAfterSeconds.toString());
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -29,75 +40,123 @@ class OtpView extends StatelessWidget {
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
       ),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constrains) => SingleChildScrollView(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: constrains.maxHeight - 100,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      children: [
-                        const Gap(42),
-                        SvgPicture.asset(Assets.illustrationsOTPIllustration),
-                        const Gap(34),
+      body: BlocListener<AuthCubit, AuthState>(
+        listenWhen: (previous, current) => current is AuthFailure,
+        listener: (context, state) {
+          appSnackBar(
+            context,
+            (state as AuthFailure).message,
+            state: SnakeBarState.error,
+          );
+        },
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constrains) => SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constrains.maxHeight - 100,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        children: [
+                          const Gap(42),
+                          SvgPicture.asset(Assets.illustrationsOTPIllustration),
+                          const Gap(34),
 
-                        const Text(
-                          "لقد ارسلنا رمز تأكيدي الي بريدك يرجي التحقق من البريد ",
-                          style: AppTextStyle.semiBold24,
-                          textAlign: TextAlign.center,
-                        ),
-                        const Gap(4),
-                        Text(
-                          arguments.email,
-                          style: AppTextStyle.regular16.copyWith(
-                            color: AppColors.grey,
+                          const Text(
+                            "لقد ارسلنا رمز تأكيدي الي بريدك يرجي التحقق من البريد ",
+                            style: AppTextStyle.semiBold24,
+                            textAlign: TextAlign.center,
                           ),
-                        ),
-                        const Gap(34),
-                        BlocBuilder<AuthCubit, AuthState>(
-                          builder: (context, state) {
-                            return OtpField(
-                              enabled: !state.isLoading(AuthAction.validateOtp),
-                              onChanged: (value) {
-                                print(value);
-                              },
-                              onCompleted: (otp) {
-                                log('Complete OTP: $otp');
-                              },
-                            );
-                          },
-                        ),
-                        const Gap(8),
-                        ResendOtp(
-                          durationInSeconds: arguments.remainingSeconds,
-                          requestNewOtp: () async {
-                            return await context.read<AuthCubit>().resendOtp(
-                              arguments.email,
-                            );
-                          },
-                        ),
-                        const Gap(48),
-                      ],
-                    ),
-                    BlocBuilder<AuthCubit, AuthState>(
-                      builder: (context, state) {
-                        return AppButtons(
-                          isLoading: state.isLoading(AuthAction.validateOtp),
-                          onPressed: state.isBusy ? null : () {},
-                          child: const Text(
-                            "تأكيد",
-                            style: AppTextStyle.semiBold18,
+                          const Gap(4),
+                          Text(
+                            widget.email,
+                            style: AppTextStyle.regular16.copyWith(
+                              color: AppColors.grey,
+                            ),
                           ),
-                        );
-                      },
-                    ),
-                  ],
+                          const Gap(34),
+                          BlocBuilder<AuthCubit, AuthState>(
+                            builder: (context, state) {
+                              return OtpField(
+                                enabled: !state.isLoading(
+                                  AuthAction.validateOtp,
+                                ),
+                                onChanged: (value) {
+                                  code = value;
+                                  log(value);
+                                },
+                                onCompleted: (otp) async {
+                                  final resetToken = await context
+                                      .read<AuthCubit>()
+                                      .validateOtp(
+                                        ValidateOtpParams(
+                                          code: otp,
+                                          email: widget.email,
+                                        ),
+                                      );
+                                  if (resetToken != null && context.mounted) {
+                                    context.pushNamed(
+                                      AppRoutesNames.resetPassword,
+                                      extra: {
+                                        "email": widget.email,
+                                        "resetToken": resetToken,
+                                      },
+                                    );
+                                  }
+                                },
+                              );
+                            },
+                          ),
+                          const Gap(8),
+                          ResendOtp(
+                            durationInSeconds:
+                                widget.arguments.retryAfterSeconds,
+                            requestNewOtp: () async {
+                              final r = await context
+                                  .read<AuthCubit>()
+                                  .resendOtp(widget.email);
+
+                              return r!.retryAfterSeconds;
+                            },
+                          ),
+                          const Gap(48),
+                        ],
+                      ),
+                      BlocBuilder<AuthCubit, AuthState>(
+                        builder: (context, state) {
+                          return AppButtons(
+                            isLoading: state.isLoading(AuthAction.validateOtp),
+                            onPressed: state.isBusy
+                                ? null
+                                : () async {
+                                    final resetToken = await context
+                                        .read<AuthCubit>()
+                                        .validateOtp(
+                                          ValidateOtpParams(
+                                            code: code,
+                                            email: widget.email,
+                                          ),
+                                        );
+                                    if (resetToken != null && context.mounted) {
+                                      context.pushNamed(
+                                        AppRoutesNames.resetPassword,
+                                      );
+                                    }
+                                  },
+                            child: const Text(
+                              "تأكيد",
+                              style: AppTextStyle.semiBold18,
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

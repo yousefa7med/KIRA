@@ -103,6 +103,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "اسم المستخدم",
                                 controller: userNameController,
                                 validator: AppValidator.signupNameValidator(),
+                                keyboardType: TextInputType.text,
+                                textInputAction: TextInputAction.next,
                               ),
                               const Gap(6),
                               Text(
@@ -116,6 +118,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "البريد الالكتروني",
                                 controller: emailController,
                                 validator: AppValidator.emailValidator(),
+                                keyboardType: TextInputType.emailAddress,
+                                textInputAction: TextInputAction.next,
                               ),
                               const Gap(6),
                               Text(
@@ -129,6 +133,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "كلمة المرور",
                                 controller: passwordController,
                                 isPasswordField: true,
+                                keyboardType: TextInputType.text,
+                                textInputAction: TextInputAction.next,
                                 validator:
                                     AppValidator.signupPasswordValidator(),
                               ),
@@ -144,6 +150,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "تأكيد كلمة المرور ",
                                 controller: confirmPasswordController,
                                 isPasswordField: true,
+                                keyboardType: TextInputType.text,
+                                textInputAction: TextInputAction.done,
                                 validator:
                                     AppValidator.confirmPasswordValidator(
                                       originalPasswordGetter: () =>

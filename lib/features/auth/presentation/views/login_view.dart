@@ -67,6 +67,7 @@ class _LoginViewState extends State<LoginView> {
                         state: SnakeBarState.error,
                       );
                     },
+    
                     builder: (context, state) {
                       return Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -112,6 +113,8 @@ class _LoginViewState extends State<LoginView> {
                                     controller: emailController,
                                     validator: AppValidator.emailValidator(),
                                     enabled: !state.isBusy,
+                                    keyboardType: TextInputType.emailAddress,
+                                    textInputAction: TextInputAction.next,
                                   ),
                                   const Gap(6),
                                   Align(
@@ -133,19 +136,14 @@ class _LoginViewState extends State<LoginView> {
                                     controller: passwordController,
                                     validator:
                                         AppValidator.loginPasswordValidator(),
+                                    keyboardType: TextInputType.text,
+                                    textInputAction: TextInputAction.done,
                                   ),
                                   const Gap(4),
 
                                   Align(
                                     alignment: AlignmentGeometry.centerRight,
                                     child: GestureDetector(
-                                      onTap: () {
-                                        FocusScope.of(context).unfocus();
-                                        context.pushNamed(
-                                          AppRoutesNames.changePassword,
-                                          extra: emailController.text,
-                                        );
-                                      },
                                       child: Text(
                                         "هل نسيت كلمة المرور؟",
                                         style: AppTextStyle.semiBold12.copyWith(
@@ -153,6 +151,13 @@ class _LoginViewState extends State<LoginView> {
                                           decoration: TextDecoration.underline,
                                         ),
                                       ),
+                                      onTap: () {
+                                        FocusScope.of(context).unfocus();
+                                        context.pushNamed(
+                                          AppRoutesNames.changePassword,
+                                          extra: emailController.text,
+                                        );
+                                      },
                                     ),
                                   ),
                                   const Gap(28),
@@ -175,7 +180,8 @@ class _LoginViewState extends State<LoginView> {
                                               final isSeccess = await context
                                                   .read<AuthCubit>()
                                                   .login(params);
-                                              if (isSeccess || true) {
+                                              if (isSeccess &&
+                                                  context.mounted) {
                                                 FocusScope.of(
                                                   context,
                                                 ).unfocus();
@@ -196,46 +202,40 @@ class _LoginViewState extends State<LoginView> {
 
                                   const LoginDivider(),
                                   const Gap(6),
-                                  BlocBuilder<AuthCubit, AuthState>(
-                                    builder: (context, state) {
-                                      return GoogleSignInButton(
-                                        onPressed: state.isBusy
-                                            ? null
-                                            : () async {
-                                                final isSeccess = await context
-                                                    .read<AuthCubit>()
-                                                    .signinWithGoogle();
-                                                if (isSeccess) {
-                                                  context
-                                                          .read<AuthCubit>()
-                                                          .signupParams =
-                                                      SignupParams(
-                                                        fullName: '',
-                                                        email: '',
-                                                        password: '',
-                                                        phoneNumber: '',
-                                                        birthDate: '',
-                                                        interests: [],
-                                                        industry: '',
-                                                        businessDomain: '',
-                                                        jobTitle: '',
-                                                        companyName: '',
-                                                      );
-                                                  FocusScope.of(
-                                                    context,
-                                                  ).unfocus();
+                                  GoogleSignInButton(
+                                    isLoading: state.isLoading(
+                                      AuthAction.googleLogin,
+                                    ),
+                                    onPressed: state.isBusy
+                                        ? null
+                                        : () async {
+                                            final isSeccess = await context
+                                                .read<AuthCubit>()
+                                                .signinWithGoogle();
+                                            if (isSeccess && context.mounted) {
+                                              context
+                                                  .read<AuthCubit>()
+                                                  .signupParams = SignupParams(
+                                                fullName: '',
+                                                email: '',
+                                                password: '',
+                                                phoneNumber: '',
+                                                birthDate: '',
+                                                interests: [],
+                                                industry: '',
+                                                businessDomain: '',
+                                                jobTitle: '',
+                                                companyName: '',
+                                              );
+                                              FocusScope.of(context).unfocus();
 
-                                                  context.pushNamed(
-                                                    AppRoutesNames.signupStep2,
-                                                  );
-                                                }
-                                              },
-                                        isLoading: state.isLoading(
-                                          AuthAction.googleLogin,
-                                        ),
-                                      );
-                                    },
+                                              context.pushNamed(
+                                                AppRoutesNames.signupStep2,
+                                              );
+                                            }
+                                          },
                                   ),
+
                                   const Gap(12),
                                 ],
                               ),
@@ -253,6 +253,18 @@ class _LoginViewState extends State<LoginView> {
                               ),
 
                               GestureDetector(
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      'سجل الآن',
+                                      style: AppTextStyle.bold12.copyWith(
+                                        color: AppColors.primary,
+                                        decoration: TextDecoration.underline,
+                                      ),
+                                    ),
+                                    const Gap(16),
+                                  ],
+                                ),
                                 onTap: () {
                                   context
                                       .read<AuthCubit>()
@@ -272,18 +284,6 @@ class _LoginViewState extends State<LoginView> {
 
                                   context.pushNamed(AppRoutesNames.signupStep1);
                                 },
-                                child: Column(
-                                  children: [
-                                    Text(
-                                      'سجل الآن',
-                                      style: AppTextStyle.bold12.copyWith(
-                                        color: AppColors.primary,
-                                        decoration: TextDecoration.underline,
-                                      ),
-                                    ),
-                                    const Gap(16),
-                                  ],
-                                ),
                               ),
                             ],
                           ),

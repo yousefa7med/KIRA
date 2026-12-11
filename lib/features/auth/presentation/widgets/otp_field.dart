@@ -28,6 +28,7 @@ class OtpField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OtpTextField(
+      
       numberOfFields: 6,
       fieldWidth: 42,
       fieldHeight: 56,

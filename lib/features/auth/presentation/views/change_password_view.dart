@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/config/configrations.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/App_colors.dart';
@@ -105,6 +104,8 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                 controller: emailController,
                                 validator: AppValidator.emailValidator(),
                                 enabled: !state.isBusy,
+                                textInputAction: TextInputAction.done,
+                                keyboardType: TextInputType.emailAddress,
                               ),
                               const Gap(4),
 
@@ -119,9 +120,11 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                   ),
 
                                   GestureDetector(
-                                    onTap: () {
-                                      context.pop();
-                                    },
+                                    onTap: state.isBusy
+                                        ? null
+                                        : () {
+                                            context.pop();
+                                          },
                                     child: Text(
                                       'تسجيل الدخول',
                                       style: AppTextStyle.bold12.copyWith(
@@ -134,44 +137,32 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                               ),
                             ],
                           ),
-                          BlocBuilder<AuthCubit, AuthState>(
-                            builder: (context, state) {
-                              return AppButtons(
-                                isLoading: state.isLoading(
-                                  AuthAction.resetPassword,
-                                ),
-                                onPressed: state.isBusy
-                                    ? null
-                                    : () async {
-                                        // if (formKey.currentState!.validate()) {
-                                        //   log("true");
-                                        //   final result = await context
-                                        //       .read<AuthCubit>()
-                                        //       .requestChangePasswordOTP(
-                                        //         emailController.text,
-                                        //       );
-                                        //   if (result != null) {
-                                        //     AppNavigation.pushName(
-                                        //       context: context,
-                                        //       route: AppRoutes.otp,
-                                        //       argument: result,
-                                        //     );
-                                        //   }
-                                        // }
+                          AppButtons(
+                            isLoading: state.isLoading(AuthAction.requestOtp),
+                            onPressed: state.isBusy
+                                ? null
+                                : () async {
+                                    if (formKey.currentState!.validate()) {
+                                      final result = await context
+                                          .read<AuthCubit>()
+                                          .requestChangePasswordOTP(
+                                            emailController.text,
+                                          );
+                                      if (result != null && context.mounted) {
                                         context.pushNamed(
                                           AppRoutesNames.otp,
-                                          extra: SendOtpArguments(
-                                            email: "dfsfdsfsdf@gmail.com",
-                                            remainingSeconds: 10,
-                                          ),
+                                          extra: {
+                                            "email": emailController.text,
+                                            "otpResponse": result,
+                                          },
                                         );
-                                      },
-                                child: const Text(
-                                  "إرسال رمز التحقق",
-                                  style: AppTextStyle.semiBold18,
-                                ),
-                              );
-                            },
+                                      }
+                                    }
+                                  },
+                            child: const Text(
+                              "إرسال رمز التحقق",
+                              style: AppTextStyle.semiBold18,
+                            ),
                           ),
                         ],
                       ),

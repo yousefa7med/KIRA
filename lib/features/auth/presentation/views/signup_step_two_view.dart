@@ -57,128 +57,121 @@ class _SignupStepTwoViewState extends State<SignupStepTwoView> {
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: Form(
                       key: formKey,
-                      child: BlocBuilder<AuthCubit, AuthState>(
-                        builder: (context, state) {
-                          return Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Gap(8),
-                                  const SignupPageIndicator(stage: 2),
-                                  const Gap(24),
-                                  IconButton(
-                                    onPressed: () {
-                                      context.pop();
-                                    },
-                                    icon: SvgPicture.asset(
-                                      Assets.iconsArrowBack,
-                                      height: 28,
-                                    ),
-                                  ),
-                                  const Gap(12),
-                                  const Text(
-                                    "خلّينا نتعرف عليك أكتر.",
-                                    style: AppTextStyle.bold28,
-                                  ),
-                                  const Gap(6),
-                                  const Text(
-                                    "ساعدنا نفهم طبيعة عملك عشان نقدم لك تحليلات أكثر فائدة.",
-                                    style: AppTextStyle.regular16,
-                                  ),
-                                  const Gap(30),
-                                  Text(
-                                    "رقم الهاتف",
-                                    style: AppTextStyle.semiBold20.copyWith(
-                                      color: AppColors.primary,
-                                    ),
-                                  ),
-                                  const Gap(4),
-                                  AppPhoneField(
-                                    controller: phoneController,
-                                    enabled: !state.isBusy,
-                                  ),
-                                  const Gap(20),
-                                  AppDatePicker(enabled: !state.isBusy),
-                                  const Gap(20),
-                                  const Text(
-                                    "إيه المجالات اللي بتهمك؟",
-                                    style: AppTextStyle.bold20,
-                                  ),
-                                  const Gap(8),
+                              const Gap(8),
+                              const SignupPageIndicator(stage: 2),
+                              const Gap(24),
+                              IconButton(
+                                onPressed: () {
+                                  context.pop();
+                                },
+                                icon: SvgPicture.asset(
+                                  Assets.iconsArrowBack,
+                                  height: 28,
+                                ),
+                              ),
+                              const Gap(12),
+                              const Text(
+                                "خلّينا نتعرف عليك أكتر.",
+                                style: AppTextStyle.bold28,
+                              ),
+                              const Gap(6),
+                              const Text(
+                                "ساعدنا نفهم طبيعة عملك عشان نقدم لك تحليلات أكثر فائدة.",
+                                style: AppTextStyle.regular16,
+                              ),
+                              const Gap(30),
+                              Text(
+                                "رقم الهاتف",
+                                style: AppTextStyle.semiBold20.copyWith(
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                              const Gap(4),
+                              AppPhoneField(controller: phoneController),
+                              const Gap(20),
+                              const AppDatePicker(),
+                              const Gap(20),
+                              const Text(
+                                "إيه المجالات اللي بتهمك؟",
+                                style: AppTextStyle.bold20,
+                              ),
+                              const Gap(8),
 
-                                  MultiChoiceChips(
-                                    enabled: !state.isBusy,
-                                    options: const [
-                                      'التجارة والتجزئة',
-                                      'تجارة الجملة والتوزيع',
-                                      'التصنيع والصناعة',
-                                      'الأغذية والمشروبات',
-                                      'المطاعم والكافيهات',
-                                      // 'التجارة الإلكترونية',
-                                      // 'العقارات والإنشاءات',
-                                      // 'الرعاية الصحية',
-                                      // 'التعليم والتدريب',
-                                      // 'الخدمات المالية والمحاسبة',
-                                      // 'البنوك والتأمين',
-                                      // 'النقل والخدمات اللوجستية',
-                                      // 'السياحة والضيافة',
-                                      // 'الزراعة والإنتاج الحيواني',
-                                      // 'تكنولوجيا المعلومات والبرمجيات',
-                                      // 'التسويق والإعلان',
-                                      // 'الاستشارات وخدمات الأعمال',
-                                      // 'الطاقة والمرافق',
-                                      // 'الملابس والأزياء',
-                                      // 'السيارات وقطع الغيار',
-                                      // 'الأدوية والمستلزمات الطبية',
-                                      // 'الاتصالات',
-                                      // 'الخدمات المهنية',
-                                      // 'الخدمات الشخصية والمنزلية',
-                                      // 'الإعلام وصناعة المحتوى',
-                                      // 'الترفيه والرياضة',
-                                      // 'الاستيراد والتصدير',
-                                      // 'الموارد البشرية والتوظيف',
-                                      'أخرى',
-                                    ],
-                                  ),
-                                  const Gap(56),
+                              const MultiChoiceChips(
+                                options: [
+                                  'التجارة والتجزئة',
+                                  'تجارة الجملة والتوزيع',
+                                  'التصنيع والصناعة',
+                                  'الأغذية والمشروبات',
+                                  'المطاعم والكافيهات',
+                                  // 'التجارة الإلكترونية',
+                                  // 'العقارات والإنشاءات',
+                                  // 'الرعاية الصحية',
+                                  // 'التعليم والتدريب',
+                                  // 'الخدمات المالية والمحاسبة',
+                                  // 'البنوك والتأمين',
+                                  // 'النقل والخدمات اللوجستية',
+                                  // 'السياحة والضيافة',
+                                  // 'الزراعة والإنتاج الحيواني',
+                                  // 'تكنولوجيا المعلومات والبرمجيات',
+                                  // 'التسويق والإعلان',
+                                  // 'الاستشارات وخدمات الأعمال',
+                                  // 'الطاقة والمرافق',
+                                  // 'الملابس والأزياء',
+                                  // 'السيارات وقطع الغيار',
+                                  // 'الأدوية والمستلزمات الطبية',
+                                  // 'الاتصالات',
+                                  // 'الخدمات المهنية',
+                                  // 'الخدمات الشخصية والمنزلية',
+                                  // 'الإعلام وصناعة المحتوى',
+                                  // 'الترفيه والرياضة',
+                                  // 'الاستيراد والتصدير',
+                                  // 'الموارد البشرية والتوظيف',
+                                  'أخرى',
                                 ],
                               ),
-                              Column(
-                                children: [
-                                  AppButtons(
-                                    child: const Text(
-                                      "التالي",
-                                      style: AppTextStyle.semiBold18,
-                                    ),
-                                    onPressed: () {
-                                      if (formKey.currentState!.validate() &&
-                                          validateBirthDate(context) &&
-                                          validateInterests(context)) {
-                                        context
-                                            .read<AuthCubit>()
-                                            .signupParams = context
-                                            .read<AuthCubit>()
-                                            .signupParams!
-                                            .copyWith(
-                                              phoneNumber: phoneController.value
-                                                  .toString(),
-                                            );
-                                        FocusScope.of(context).unfocus();
-
-                                        context.pushNamed(
-                                          AppRoutesNames.signupStep3,
-                                        );
-                                      }
-                                    },
-                                  ),
-                                  const Gap(100),
-                                ],
-                              ),
+                              const Gap(56),
                             ],
-                          );
-                        },
+                          ),
+                          Column(
+                            children: [
+                              AppButtons(
+                                child: const Text(
+                                  "التالي",
+                                  style: AppTextStyle.semiBold18,
+                                ),
+                                onPressed: () {
+                                  if (formKey.currentState!.validate() &&
+                                      validateBirthDate(context) &&
+                                      validateInterests(context)) {
+                                    context
+                                        .read<AuthCubit>()
+                                        .signupParams = context
+                                        .read<AuthCubit>()
+                                        .signupParams!
+                                        .copyWith(
+                                          phoneNumber:
+                                              "${phoneController.value.countryCode}${phoneController.value.nsn}"
+                                                  .toString(),
+                                        );
+                                    FocusScope.of(context).unfocus();
+
+                                    context.pushNamed(
+                                      AppRoutesNames.signupStep3,
+                                    );
+                                  }
+                                },
+                              ),
+                              const Gap(100),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                   ),

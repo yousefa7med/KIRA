@@ -8,7 +8,7 @@ import 'package:kira/features/auth/controller/cubit/auth_cubit.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppDatePicker extends StatefulWidget {
-  const AppDatePicker({super.key, required this.enabled});
+  const AppDatePicker({super.key, this.enabled = true});
   final bool enabled;
   @override
   State<AppDatePicker> createState() => _AppDatePickerState();
@@ -16,19 +16,12 @@ class AppDatePicker extends StatefulWidget {
 
 class _AppDatePickerState extends State<AppDatePicker> {
   DateTime? pickedDate;
-  Future<void> _pickDate(BuildContext context) async {
-    final date = await showDatePicker(
-      context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
-    );
-    setState(() {
-      pickedDate = date;
-    });
-    context.read<AuthCubit>().signupParams = context.read<AuthCubit>().signupParams!.copyWith(
-      birthDate: date.toString(),
-    );
+  @override
+  void initState() {
+    final dateString = context.read<AuthCubit>().signupParams!.birthDate;
+    pickedDate = DateTime.tryParse(dateString);
+
+    super.initState();
   }
 
   @override
@@ -78,5 +71,23 @@ class _AppDatePickerState extends State<AppDatePicker> {
         ],
       ),
     );
+  }
+
+  Future<void> _pickDate(BuildContext context) async {
+    final date = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+    );
+    setState(() {
+      pickedDate = date;
+    });
+    if (context.mounted) {
+      context.read<AuthCubit>().signupParams = context
+          .read<AuthCubit>()
+          .signupParams!
+          .copyWith(birthDate: date.toString());
+    }
   }
 }
