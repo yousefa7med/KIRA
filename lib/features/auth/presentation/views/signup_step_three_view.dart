@@ -1,10 +1,10 @@
 import 'dart:developer';
 
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
@@ -148,7 +148,7 @@ class _SignupStepThreeViewState extends State<SignupStepThreeView> {
                               const Gap(24),
                               IconButton(
                                 onPressed: () {
-                                  AppNavigation.pop(context);
+                                  context.pop(context);
                                 },
                                 icon: SvgPicture.asset(
                                   Assets.iconsArrowBack,

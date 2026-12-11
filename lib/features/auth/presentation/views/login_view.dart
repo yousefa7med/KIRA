@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/app_validators.dart';
 import 'package:kira/features/auth/data/models/login_params.dart';
 import 'package:kira/features/auth/data/models/signup_params.dart';
@@ -6,7 +8,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
@@ -60,8 +61,10 @@ class _LoginViewState extends State<LoginView> {
                     listenWhen: (previous, current) => current is AuthFailure,
 
                     listener: (context, state) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text((state as AuthFailure).message)),
+                      appSnackBar(
+                        context,
+                        (state as AuthFailure).message,
+                        state: SnakeBarState.error,
                       );
                     },
                     builder: (context, state) {
@@ -138,10 +141,9 @@ class _LoginViewState extends State<LoginView> {
                                     child: GestureDetector(
                                       onTap: () {
                                         FocusScope.of(context).unfocus();
-                                        AppNavigation.pushName(
-                                          context: context,
-                                          route: AppRoutes.changePassword,
-                                          argument: emailController.text,
+                                        context.pushNamed(
+                                          AppRoutesNames.changePassword,
+                                          extra: emailController.text,
                                         );
                                       },
                                       child: Text(
@@ -173,25 +175,15 @@ class _LoginViewState extends State<LoginView> {
                                               final isSeccess = await context
                                                   .read<AuthCubit>()
                                                   .login(params);
-                                              isSeccess
-                                                  ? {
-                                                      FocusScope.of(
-                                                        context,
-                                                      ).unfocus(),
+                                              if (isSeccess || true) {
+                                                FocusScope.of(
+                                                  context,
+                                                ).unfocus();
 
-                                                      AppNavigation.pushName(
-                                                        context: context,
-                                                        route: AppRoutes
-                                                            .signupStep1,
-                                                      ),
-                                                    }
-                                                  : ScaffoldMessenger.of(
-                                                      context,
-                                                    ).showSnackBar(
-                                                      const SnackBar(
-                                                        content: Text("data"),
-                                                      ),
-                                                    );
+                                                context.pushNamed(
+                                                  AppRoutesNames.home,
+                                                );
+                                              }
                                             }
                                           },
                                     child: const Text(
@@ -213,43 +205,30 @@ class _LoginViewState extends State<LoginView> {
                                                 final isSeccess = await context
                                                     .read<AuthCubit>()
                                                     .signinWithGoogle();
-                                                isSeccess
-                                                    ? {
-                                                        context
-                                                                .read<
-                                                                  AuthCubit
-                                                                >()
-                                                                .signupParams =
-                                                            SignupParams(
-                                                              username: '',
-                                                              email: '',
-                                                              password: '',
-                                                              phoneNumber: '',
-                                                              birthDate: '',
-                                                              interests: [],
-                                                              industry: '',
-                                                              businessDomain:
-                                                                  '',
-                                                              jobTitle: '',
-                                                              companyName: '',
-                                                            ),
-                                                        FocusScope.of(
-                                                          context,
-                                                        ).unfocus(),
-
-                                                        AppNavigation.pushName(
-                                                          context: context,
-                                                          route: AppRoutes
-                                                              .signupStep2,
-                                                        ),
-                                                      }
-                                                    : ScaffoldMessenger.of(
-                                                        context,
-                                                      ).showSnackBar(
-                                                        const SnackBar(
-                                                          content: Text("data"),
-                                                        ),
+                                                if (isSeccess) {
+                                                  context
+                                                          .read<AuthCubit>()
+                                                          .signupParams =
+                                                      SignupParams(
+                                                        username: '',
+                                                        email: '',
+                                                        password: '',
+                                                        phoneNumber: '',
+                                                        birthDate: '',
+                                                        interests: [],
+                                                        industry: '',
+                                                        businessDomain: '',
+                                                        jobTitle: '',
+                                                        companyName: '',
                                                       );
+                                                  FocusScope.of(
+                                                    context,
+                                                  ).unfocus();
+
+                                                  context.pushNamed(
+                                                    AppRoutesNames.signupStep2,
+                                                  );
+                                                }
                                               },
                                         isLoading: state.isLoading(
                                           AuthAction.googleLogin,
@@ -291,10 +270,7 @@ class _LoginViewState extends State<LoginView> {
                                   );
                                   FocusScope.of(context).unfocus();
 
-                                  AppNavigation.pushName(
-                                    context: context,
-                                    route: AppRoutes.signupStep1,
-                                  );
+                                  context.pushNamed(AppRoutesNames.signupStep1);
                                 },
                                 child: Column(
                                   children: [

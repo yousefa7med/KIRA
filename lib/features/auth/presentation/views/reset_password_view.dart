@@ -3,9 +3,8 @@ import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
@@ -48,7 +47,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            AppNavigation.pop(context);
+            context.pop(context);
           },
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
@@ -149,9 +148,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                                           log("true");
                                           const isSeccess = true;
                                           if (isSeccess) {
-                                            AppNavigation.pushName(
-                                              context: context,
-                                              route: AppRoutes.otp,
+                                            context.pushNamed(
+                                              AppRoutesNames.otp,
                                               // argument:
                                               // ResetPasswordOtpArguments(
                                               //   newPassword:

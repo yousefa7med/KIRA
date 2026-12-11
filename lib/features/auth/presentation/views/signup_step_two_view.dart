@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/features/auth/presentation/widgets/app_date_picker.dart';
 import 'package:kira/features/auth/presentation/widgets/multi_choice_chips.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
@@ -69,7 +70,7 @@ class _SignupStepTwoViewState extends State<SignupStepTwoView> {
                                   const Gap(24),
                                   IconButton(
                                     onPressed: () {
-                                      AppNavigation.pop(context);
+                                      context.pop();
                                     },
                                     icon: SvgPicture.asset(
                                       Assets.iconsArrowBack,
@@ -166,9 +167,8 @@ class _SignupStepTwoViewState extends State<SignupStepTwoView> {
                                             );
                                         FocusScope.of(context).unfocus();
 
-                                        AppNavigation.pushName(
-                                          context: context,
-                                          route: AppRoutes.signupStep3,
+                                        context.pushNamed(
+                                          AppRoutesNames.signupStep3,
                                         );
                                       }
                                     },
@@ -194,9 +194,12 @@ class _SignupStepTwoViewState extends State<SignupStepTwoView> {
   bool validateBirthDate(BuildContext context) {
     final birthDate = context.read<AuthCubit>().signupParams!.birthDate;
     if (birthDate.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("ادخال تاريخ الميلاد مطلوب")),
+      appSnackBar(
+        context,
+        "ادخال تاريخ الميلاد مطلوب",
+        state: SnakeBarState.error,
       );
+
       return false;
     }
     return true;
@@ -205,9 +208,8 @@ class _SignupStepTwoViewState extends State<SignupStepTwoView> {
   bool validateInterests(BuildContext context) {
     final interests = context.read<AuthCubit>().signupParams!.interests;
     if (interests.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("ادخال اهتماماتك مطلوب")));
+      appSnackBar(context, "ادخال اهتماماتك مطلوب", state: SnakeBarState.error);
+
       return false;
     }
     return true;

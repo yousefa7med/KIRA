@@ -1,10 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:kira/core/utilities/app_validators.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
@@ -74,7 +74,7 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                               const Gap(24),
                               IconButton(
                                 onPressed: () {
-                                  AppNavigation.pop(context);
+                                  context.pop(context);
                                 },
                                 icon: SvgPicture.asset(
                                   Assets.iconsArrowBack,
@@ -170,9 +170,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                           email: emailController.text,
                                           password: passwordController.text,
                                         );
-                                    AppNavigation.pushName(
-                                      context: context,
-                                      route: AppRoutes.signupStep2,
+                                    context.pushNamed(
+                         AppRoutesNames.signupStep2,
                                     );
                                   }
                                 },

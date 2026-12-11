@@ -1,12 +1,9 @@
-import 'dart:developer';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
@@ -47,7 +44,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            AppNavigation.pop(context);
+            context.pop();
           },
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
@@ -123,7 +120,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
 
                                   GestureDetector(
                                     onTap: () {
-                                      AppNavigation.pop(context);
+                                      context.pop();
                                     },
                                     child: Text(
                                       'تسجيل الدخول',
@@ -161,10 +158,9 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                         //     );
                                         //   }
                                         // }
-                                        AppNavigation.pushName(
-                                          context: context,
-                                          route: AppRoutes.otp,
-                                          argument: SendOtpArguments(
+                                        context.pushNamed(
+                                          AppRoutesNames.otp,
+                                          extra: SendOtpArguments(
                                             email: "dfsfdsfsdf@gmail.com",
                                             remainingSeconds: 10,
                                           ),

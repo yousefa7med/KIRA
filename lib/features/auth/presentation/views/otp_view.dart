@@ -4,9 +4,8 @@ import 'dart:developer';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kira/core/config/arguments/send_otp_arguments.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
@@ -25,7 +24,7 @@ class OtpView extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            AppNavigation.pop(context);
+            context.pop(context);
           },
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
