@@ -1,9 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:kira/core/network/api_endpoints.dart';
-import 'package:kira/features/auth/data/models/login_params.dart';
-import 'package:kira/features/auth/data/models/login_response.dart';
-import 'package:kira/features/auth/data/models/refresh_token_response.dart';
-import 'package:kira/features/auth/data/models/signup_params.dart';
+import 'package:kira/core/network/google_sign_in_service/google_sign_in_service.dart';
+import 'package:kira/features/auth/data/models/paramaters/login_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/reset_password_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/signup_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/validate_otp_params.dart';
+import 'package:kira/features/auth/data/models/response/google_login_response.dart';
+import 'package:kira/features/auth/data/models/response/otp_request_response.dart';
+import 'package:kira/features/auth/data/models/response/login_response.dart';
 
 abstract class AuthRemoteDataSource {
   final Dio dio;
@@ -11,15 +15,12 @@ abstract class AuthRemoteDataSource {
   AuthRemoteDataSource({required this.dio});
 
   Future<LoginResponse> login(LoginParams params);
-  Future<RefreshTokenResponse> refreshToken(String refreshToken);
-  Future<Map<String, dynamic>> signup(SignupParams user);
-  Future<Map<String, dynamic>> requestChangePasswordOTP(String email);
-  Future<Map<String, dynamic>> resendOtp(String email);
-  // Future<Map<String, dynamic>> changePassword(String email);
-  Future<String> validateOtp(String email, String otpCode);
-
-  //   Future<Map<String, dynamic>> loginWithGoogle();
-  //   Future<Map<String, dynamic>> registerWithGoogle();
+  Future<String> signup(SignupParams params);
+  Future<OtpRequestResponse> requestChangePasswordOTP(String email);
+  Future<OtpRequestResponse> resendOtp(String email);
+  Future<String> validateOtp(ValidateOtpParams param);
+  Future<bool> resetPassword(ResetPasswordParams params);
+  Future<GoogleLoginResponse> loginWithGoogle();
 }
 
 class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
@@ -39,14 +40,8 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
     return response;
   }
 
-  // @override
-  //   Future<Map<String, dynamic>> loginWithGoogle() async {}
-
-  // @override
-  //  Future<Map<String, dynamic>> registerWithGoogle()async {}
-
   @override
-  Future<Map<String, dynamic>> signup(SignupParams params) async {
+  Future<String> signup(SignupParams params) async {
     final response = await dio.post(
       ApiEndpoints.register,
       data: params.toJson(),
@@ -55,45 +50,55 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
   }
 
   @override
-  Future<String> validateOtp(String email, String otpCode) async {
-    final response = await dio.post(
-      ApiEndpoints.validateOTP,
-      data: {"email": email, "code": otpCode},
-    );
-    return response.data;
-  }
-
-  @override
-  Future<Map<String, dynamic>> requestChangePasswordOTP(String email) async {
+  Future<OtpRequestResponse> requestChangePasswordOTP(String email) async {
     final response = await dio.post(
       ApiEndpoints.forgetPassword,
       data: {"email": email},
     );
 
-    return response.data;
+    return OtpRequestResponse.fromJson(response.data);
   }
 
-  // @override
-  // Future<Map<String, dynamic>> changePassword(String email) {
-  //   final response=await dio.post(ApiEndpoints.resetPassword);
-
-  // }
-
   @override
-  Future<Map<String, dynamic>> resendOtp(String email) async {
+  Future<OtpRequestResponse> resendOtp(String email) async {
     final response = await dio.post(
       ApiEndpoints.resendOTP,
       data: {"email": email},
     );
+    return OtpRequestResponse.fromJson(response.data);
+  }
+
+  @override
+  Future<String> validateOtp(ValidateOtpParams param) async {
+    final response = await dio.post(
+      ApiEndpoints.validateOTP,
+      data: param.toJson(),
+    );
     return response.data;
   }
 
   @override
-  Future<RefreshTokenResponse> refreshToken(String refreshToken) async {
+  Future<bool> resetPassword(ResetPasswordParams params) async {
     final response = await dio.post(
-      ApiEndpoints.refreshToken,
-      data: {"refreshToken": refreshToken},
+      ApiEndpoints.resetPassword,
+      data: params.toJson(),
     );
-    return RefreshTokenResponse.fromJson(response.data);
+    return response.data;
+  }
+
+  @override
+  Future<GoogleLoginResponse> loginWithGoogle() async {
+    final idToken = await GoogleAuthService().getIdToken();
+
+    if (idToken == null) {
+      // throw GoogleSignInCancelledException();
+    }
+
+    final response = await dio.post(
+      ApiEndpoints.googleSignIn, // عدّل حسب الباك اند
+      data: {"idToken": idToken},
+    );
+
+    return GoogleLoginResponse.fromJson(response.data);
   }
 }

@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/app_validators.dart';
-import 'package:kira/features/auth/data/models/login_params.dart';
-import 'package:kira/features/auth/data/models/signup_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/login_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/signup_params.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -210,7 +210,7 @@ class _LoginViewState extends State<LoginView> {
                                                           .read<AuthCubit>()
                                                           .signupParams =
                                                       SignupParams(
-                                                        username: '',
+                                                        fullName: '',
                                                         email: '',
                                                         password: '',
                                                         phoneNumber: '',
@@ -257,7 +257,7 @@ class _LoginViewState extends State<LoginView> {
                                   context
                                       .read<AuthCubit>()
                                       .signupParams = SignupParams(
-                                    username: '',
+                                    fullName: '',
                                     email: '',
                                     password: '',
                                     phoneNumber: '',

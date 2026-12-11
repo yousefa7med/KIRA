@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:kira/core/cache_services/secure_storage/secure_storage_key.dart';
 import 'package:kira/core/network/api_endpoints.dart';
-import 'package:kira/features/auth/data/models/refresh_token_response.dart';
+import 'package:kira/features/auth/data/models/response/refresh_token_response.dart';
 
 enum SessionStatus { authenticated, unauthenticated }
 

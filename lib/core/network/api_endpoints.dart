@@ -7,4 +7,5 @@ abstract class ApiEndpoints {
   static const login = '/api/account/login';
   static const validateOTP = "/api/account/validate-otp";
   static const resetPassword = '/api/account/reset-password';
+  static const googleSignIn = '/api/auth/google-login';
 }

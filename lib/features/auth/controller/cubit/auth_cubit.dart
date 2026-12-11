@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/network/utils/result.dart';
-import 'package:kira/features/auth/data/models/login_params.dart';
-import 'package:kira/features/auth/data/models/signup_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/login_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/signup_params.dart';
 import 'package:kira/features/auth/repository/auth_repository.dart';
 
 part 'auth_state.dart';

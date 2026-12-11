@@ -29,7 +29,7 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
   @override
   void initState() {
     final user = context.read<AuthCubit>().signupParams!;
-    userNameController = TextEditingController(text: user.username);
+    userNameController = TextEditingController(text: user.fullName);
     emailController = TextEditingController(text: user.email);
     passwordController = TextEditingController(text: user.password);
     confirmPasswordController = TextEditingController(text: user.password);
@@ -162,16 +162,18 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 ),
                                 onPressed: () {
                                   if (formKey.currentState!.validate()) {
-                                    context.read<AuthCubit>().signupParams = context
+                                    context
+                                        .read<AuthCubit>()
+                                        .signupParams = context
                                         .read<AuthCubit>()
                                         .signupParams!
                                         .copyWith(
-                                          username: userNameController.text,
+                                          fullName: userNameController.text,
                                           email: emailController.text,
                                           password: passwordController.text,
                                         );
                                     context.pushNamed(
-                         AppRoutesNames.signupStep2,
+                                      AppRoutesNames.signupStep2,
                                     );
                                   }
                                 },
