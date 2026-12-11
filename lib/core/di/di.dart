@@ -2,6 +2,7 @@ import 'package:get_it/get_it.dart';
 import 'package:kira/core/cache_services/object_box/object_box_service.dart';
 import 'package:kira/core/cache_services/secure_storage/secure_storage_key.dart';
 import 'package:kira/core/network/dio_client.dart';
+import 'package:kira/core/network/token_service.dart';
 import 'package:kira/features/auth/controller/cubit/auth_cubit.dart';
 import 'package:kira/features/auth/data/data_source/auth_local_data_source.dart';
 import 'package:kira/features/auth/data/data_source/auth_remote_data_source.dart';
@@ -14,6 +15,7 @@ import 'package:kira/features/home/repository/home_repository.dart';
 final getIt = GetIt.instance;
 
 Future<void> setupDependencies() async {
+  getIt.registerLazySingleton<TokenService>(() => getIt<DioClient>().tokenService);
   getIt.registerLazySingleton<DioClient>(() => DioClient());
   getIt.registerLazySingleton<ObjectBoxService>(() => ObjectBoxService());
   getIt.registerLazySingleton<SecureStorageService>(

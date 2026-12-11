@@ -43,20 +43,24 @@ class AuthLocalDataSourceImp extends AuthLocalDataSource {
     required String accessToken,
     required String refreshToken,
   }) async {
-    await secureStorage.write(
-      key: SecureStorageKey.accessToken,
-      value: accessToken,
-    );
+    await Future.wait([
+      secureStorage.write(
+        key: SecureStorageKey.accessToken,
+        value: accessToken,
+      ),
 
-    await secureStorage.write(
-      key: SecureStorageKey.refreshToken,
-      value: refreshToken,
-    );
+      secureStorage.write(
+        key: SecureStorageKey.refreshToken,
+        value: refreshToken,
+      ),
+    ]);
   }
 
   @override
   Future<void> clearTokens() async {
-    await secureStorage.delete(key: SecureStorageKey.accessToken);
-    await secureStorage.delete(key: SecureStorageKey.refreshToken);
+    await Future.wait([
+      secureStorage.delete(key: SecureStorageKey.accessToken),
+      secureStorage.delete(key: SecureStorageKey.refreshToken),
+    ]);
   }
 }

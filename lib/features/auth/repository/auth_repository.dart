@@ -35,7 +35,7 @@ class AuthRepositoryImp implements AuthRepository {
   Future<Result<LoginResponse>> login(LoginParams params) async {
     try {
       final response = await remoteDataSource.login(params);
-      localDataSource.saveTokens(
+      await localDataSource.saveTokens(
         accessToken: response.acccessToken,
         refreshToken: response.refreshToken,
       );

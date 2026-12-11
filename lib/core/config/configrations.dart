@@ -4,6 +4,7 @@ import 'package:kira/core/di/di.dart';
 import 'package:kira/features/auth/presentation/views/change_password_view.dart';
 import 'package:kira/features/auth/presentation/views/reset_password_view.dart';
 import 'package:kira/features/auth/presentation/views/otp_view.dart';
+import 'package:kira/features/auth/presentation/views/splash_view.dart';
 import 'package:kira/features/home/controller/cubit/home_cubit.dart';
 import 'package:kira/features/home/presentation/views/home_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,8 +16,13 @@ import 'package:kira/features/auth/presentation/views/signup_step_two_view.dart'
 
 abstract class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.login,
+    initialLocation: AppRoutes.splash,
     routes: [
+      GoRoute(
+        name: AppRoutesNames.splash,
+        path: AppRoutes.splash,
+        builder: (context, state) => const SplashView(),
+      ),
       ShellRoute(
         builder: (context, state, child) {
           return BlocProvider(
@@ -85,6 +91,7 @@ abstract class AppRouter {
 abstract class AppRoutesNames {
   static const String login = 'login';
   static const String otp = 'otp';
+  static const String splash = 'splash';
   static const String changePassword = 'changePassword';
   static const String resetPassword = 'resetPassword';
   static const String home = 'home';
@@ -102,5 +109,6 @@ abstract class AppRoutes {
   static const String changePassword = '/auth/change-password';
   static const String resetPassword = '/auth/reset-password';
 
+  static const String splash = '/splash';
   static const String home = '/home';
 }
