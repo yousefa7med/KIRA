@@ -1,18 +1,17 @@
 class LoginResponse {
-  final String? acccessToken;
-  final String? fullName;
-  final bool? isProfileComplete;
-  final String? phoneNumber;
-  final String? refreshToken;
-  final String? userId;
-
+  final String acccessToken;
+  final String fullName;
+  final bool isProfileComplete;
+  final String phoneNumber;
+  final String refreshToken;
+  final String userId;
   LoginResponse({
-    this.acccessToken,
-    this.fullName,
-    this.isProfileComplete,
-    this.phoneNumber,
-    this.refreshToken,
-    this.userId,
+    required this.acccessToken,
+    required this.fullName,
+    required this.isProfileComplete,
+    required this.phoneNumber,
+    required this.refreshToken,
+    required this.userId,
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) {

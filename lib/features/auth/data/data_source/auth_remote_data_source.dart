@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:kira/core/network/api_endpoints.dart';
 import 'package:kira/features/auth/data/models/login_params.dart';
+import 'package:kira/features/auth/data/models/login_response.dart';
+import 'package:kira/features/auth/data/models/refresh_token_response.dart';
 import 'package:kira/features/auth/data/models/signup_params.dart';
 
 abstract class AuthRemoteDataSource {
@@ -8,7 +10,8 @@ abstract class AuthRemoteDataSource {
 
   AuthRemoteDataSource({required this.dio});
 
-  Future<Map<String, dynamic>> login(LoginParams params);
+  Future<LoginResponse> login(LoginParams params);
+  Future<RefreshTokenResponse> refreshToken(String refreshToken);
   Future<Map<String, dynamic>> signup(SignupParams user);
   Future<Map<String, dynamic>> requestChangePasswordOTP(String email);
   Future<Map<String, dynamic>> resendOtp(String email);
@@ -26,9 +29,14 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
   AuthRemoteDataSourceImp({required this.dio});
 
   @override
-  Future<Map<String, dynamic>> login(LoginParams params) async {
-    final response = await dio.post(ApiEndpoints.login, data: params.toJson());
-    return response.data;
+  Future<LoginResponse> login(LoginParams params) async {
+    final jsonResponse = await dio.post(
+      ApiEndpoints.login,
+      data: params.toJson(),
+    );
+    final response = LoginResponse.fromJson(jsonResponse.data);
+
+    return response;
   }
 
   // @override
@@ -39,7 +47,10 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
 
   @override
   Future<Map<String, dynamic>> signup(SignupParams params) async {
-    final response = await dio.post(ApiEndpoints.register, data: params.toJson());
+    final response = await dio.post(
+      ApiEndpoints.register,
+      data: params.toJson(),
+    );
     return response.data;
   }
 
@@ -75,5 +86,14 @@ class AuthRemoteDataSourceImp implements AuthRemoteDataSource {
       data: {"email": email},
     );
     return response.data;
+  }
+
+  @override
+  Future<RefreshTokenResponse> refreshToken(String refreshToken) async {
+    final response = await dio.post(
+      ApiEndpoints.refreshToken,
+      data: {"refreshToken": refreshToken},
+    );
+    return RefreshTokenResponse.fromJson(response.data);
   }
 }

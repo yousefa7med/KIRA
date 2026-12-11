@@ -1,5 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:kira/core/cache_services/secure_storage/secure_storage_key.dart';
+import 'package:kira/core/di/di.dart';
+import 'package:kira/core/network/api_endpoints.dart';
+import 'package:kira/features/auth/data/models/refresh_token_response.dart';
 
 class DioClient {
   late final Dio dio;
@@ -20,7 +24,35 @@ class DioClient {
 
     dio.interceptors.add(
       InterceptorsWrapper(
-        onRequest: (options, handler) {
+        onRequest: (options, handler) async {
+          // final tokenRequired = options.extra["tokenRequired"] == true;
+          // if (tokenRequired) {
+          //   // String? token = await getIt<SecureStorageService>().read(
+          //   //   key: SecureStorageKey.accessToken,
+          //   // );
+          //   if (token == null || token.isEmpty) {
+          //     // final refreshToken = await getIt<SecureStorageService>().read(
+          //     //   key: SecureStorageKey.refreshToken,
+          //     // );
+          //     final response = await dio.post(
+          //       ApiEndpoints.refreshToken,
+          //       data: {"refreshToken": "refreshToken"},
+          //     );
+          //     final refreshTokenModel = RefreshTokenResponse.fromJson(
+          //       response.data,
+          //     );
+          //     // await getIt<SecureStorageService>().write(
+          //     //   key: SecureStorageKey.accessToken,
+          //     //   value: refreshTokenModel.accessToken ?? "",
+          //     // );
+          //     // await getIt<SecureStorageService>().write(
+          //     //   key: SecureStorageKey.refreshToken,
+          //     //   value: refreshTokenModel.refreshToken ?? "",
+          //     // );
+          //     token = refreshTokenModel.accessToken;
+          //   }
+            // options.headers['Authorization'] = 'Bearer $token';
+        //   }
           handler.next(options);
         },
         onResponse: (response, handler) {

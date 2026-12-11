@@ -1,7 +1,9 @@
 import 'package:get_it/get_it.dart';
 import 'package:kira/core/cache_services/object_box/object_box_service.dart';
+import 'package:kira/core/cache_services/secure_storage/secure_storage_key.dart';
 import 'package:kira/core/network/dio_client.dart';
 import 'package:kira/features/auth/controller/cubit/auth_cubit.dart';
+import 'package:kira/features/auth/data/data_source/auth_local_data_source.dart';
 import 'package:kira/features/auth/data/data_source/auth_remote_data_source.dart';
 import 'package:kira/features/auth/repository/auth_repository.dart';
 import 'package:kira/features/home/controller/cubit/home_cubit.dart';
@@ -14,9 +16,15 @@ final getIt = GetIt.instance;
 Future<void> setupDependencies() async {
   getIt.registerLazySingleton<DioClient>(() => DioClient());
   getIt.registerLazySingleton<ObjectBoxService>(() => ObjectBoxService());
+  getIt.registerLazySingleton<SecureStorageService>(
+    () => SecureStorageService(),
+  );
   // <================== DATA SOURCES =========================>
   getIt.registerLazySingleton<AuthRemoteDataSource>(
     () => AuthRemoteDataSourceImp(dio: getIt<DioClient>().dio),
+  );
+  getIt.registerLazySingleton<AuthLocalDataSource>(
+    () => AuthLocalDataSourceImp(secureStorage: getIt<SecureStorageService>()),
   );
   getIt.registerLazySingleton<HomeRemoteDataSource>(
     () => HomeRemoteDataSource(dio: getIt<DioClient>().dio),
@@ -28,7 +36,8 @@ Future<void> setupDependencies() async {
   // <================== REPOSITORIES =========================>
 
   getIt.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImp(dataSource: getIt()),
+    () =>
+        AuthRepositoryImp(remoteDataSource: getIt(), localDataSource: getIt()),
   );
   getIt.registerLazySingleton<HomeRepository>(
     () =>

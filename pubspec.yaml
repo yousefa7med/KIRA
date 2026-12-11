@@ -37,6 +37,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_otp_text_field: ^2.0.1
+  flutter_secure_storage: ^11.2.0
   flutter_svg: ^2.3.2
   gap: ^3.1.0
   get_it: ^9.3.0
