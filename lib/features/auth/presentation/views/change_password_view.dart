@@ -138,7 +138,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                             builder: (context, state) {
                               return AppButtons(
                                 isLoading: state.isLoading(
-                                  AuthAction.changePassword,
+                                  AuthAction.resetPassword,
                                 ),
                                 onPressed: state.isBusy
                                     ? null

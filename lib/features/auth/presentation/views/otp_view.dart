@@ -63,7 +63,7 @@ class OtpView extends StatelessWidget {
                         BlocBuilder<AuthCubit, AuthState>(
                           builder: (context, state) {
                             return OtpField(
-                              enabled: !state.isLoading(AuthAction.vetifyOtp),
+                              enabled: !state.isLoading(AuthAction.validateOtp),
                               onChanged: (value) {
                                 print(value);
                               },
@@ -88,7 +88,7 @@ class OtpView extends StatelessWidget {
                     BlocBuilder<AuthCubit, AuthState>(
                       builder: (context, state) {
                         return AppButtons(
-                          isLoading: state.isLoading(AuthAction.vetifyOtp),
+                          isLoading: state.isLoading(AuthAction.validateOtp),
                           onPressed: state.isBusy ? null : () {},
                           child: const Text(
                             "تأكيد",
@@ -185,7 +185,7 @@ class _ResendOtpState extends State<ResendOtp> {
         onPressed: enabled
             ? () async {
                 final newRemainingSeconds = await widget.requestNewOtp();
-                _startCountDown(newRemainingSeconds??0);
+                _startCountDown(newRemainingSeconds ?? 0);
               }
             : null,
         style: TextButton.styleFrom(
