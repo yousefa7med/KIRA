@@ -1,25 +1,26 @@
 import 'package:dio/dio.dart';
 
-import 'package:kira/core/config/arguments/send_otp_arguments.dart';
 import 'package:kira/core/network/errors/failure.dart';
 import 'package:kira/core/network/helper/network_helper.dart';
 import 'package:kira/core/network/utils/result.dart';
 import 'package:kira/features/auth/data/data_source/auth_local_data_source.dart';
 import 'package:kira/features/auth/data/data_source/auth_remote_data_source.dart';
 import 'package:kira/features/auth/data/models/paramaters/login_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/reset_password_params.dart';
 import 'package:kira/features/auth/data/models/paramaters/signup_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/validate_otp_params.dart';
+import 'package:kira/features/auth/data/models/response/google_login_response.dart';
 import 'package:kira/features/auth/data/models/response/login_response.dart';
+import 'package:kira/features/auth/data/models/response/otp_request_response.dart';
 
 abstract class AuthRepository {
   Future<Result<LoginResponse>> login(LoginParams params);
   Future<Result<String>> signup(SignupParams params);
-  Future<Result<SendOtpArguments>> requestChangePasswordOTP(String email);
-  Future<Result<int>> resendOtp(String email);
-  // Future<Result<void>> refreshToken();
-  Future<Result<String>> verifyOtp(String email, String otpCode);
-
-  // Future<Result<Map<String, dynamic>>> loginWithGoogle();
-  // Future<Result<Map<String, dynamic>>> registerWithGoogle();
+  Future<Result<OtpRequestResponse>> requestChangePasswordOTP(String email);
+  Future<Result<OtpRequestResponse>> resendOtp(String email);
+  Future<Result<String>> validateOtp(ValidateOtpParams param);
+  Future<Result<bool>> resetPassword(ResetPasswordParams params);
+  Future<Result<GoogleLoginResponse>> loginWithGoogle();
 }
 
 class AuthRepositoryImp implements AuthRepository {
@@ -59,23 +60,11 @@ class AuthRepositoryImp implements AuthRepository {
   }
 
   @override
-  Future<Result<SendOtpArguments>> requestChangePasswordOTP(
+  Future<Result<OtpRequestResponse>> requestChangePasswordOTP(
     String email,
   ) async {
     try {
       final response = await remoteDataSource.requestChangePasswordOTP(email);
-      return Success(SendOtpArguments(email: email, remainingSeconds: 15));
-    } on DioException catch (e) {
-      return Error(NetworkHelper.dioExceptionMapper(e));
-    } catch (e) {
-      return const Error(ApiFailure('حدث خطأ غير متوقع'));
-    }
-  }
-
-  @override
-  Future<Result<String>> verifyOtp(String email, String otpCode) async {
-    try {
-      final response = await remoteDataSource.validateOtp(email, otpCode);
       return Success(response);
     } on DioException catch (e) {
       return Error(NetworkHelper.dioExceptionMapper(e));
@@ -85,10 +74,10 @@ class AuthRepositoryImp implements AuthRepository {
   }
 
   @override
-  Future<Result<int>> resendOtp(String email) async {
+  Future<Result<OtpRequestResponse>> resendOtp(String email) async {
     try {
       final response = await remoteDataSource.resendOtp(email);
-      return Success(response["retryAfterSeconds"] as int);
+      return Success(response);
     } on DioException catch (e) {
       return Error(NetworkHelper.dioExceptionMapper(e));
     } catch (e) {
@@ -96,29 +85,33 @@ class AuthRepositoryImp implements AuthRepository {
     }
   }
 
-  // @override
-  // Future<Result<int>> refreshToken() async {
-  //   final refreshToken = await localDataSource.getRefreshToken();
-  //   if (refreshToken == null || refreshToken.isEmpty) {
-  //     const Error(
-  //       //! UnAuthenticatedFailure
-  //       AuthorizationFailure(
-  //         "انتهت صلاحية جلسة تسجيل الدخول، من فضلك سجّل الدخول مرة أخرى للمتابعة",
-  //       ),
-  //     );
-  //   }
-  //   try {
-  //     final response = await remoteDataSource.refreshToken(refreshToken!);
-  //     await localDataSource.saveTokens(
-  //       accessToken: response.accessToken,
-  //       refreshToken: response.refreshToken,
-  //     );
-  //     return const Success(1);
-  //   } on DioException catch (e) {
-  //     if (e.response?.statusCode == 401) {
-  //       await localDataSource.clearTokens();
-  //     }
-  //     return Error(NetworkHelper.dioExceptionMapper(e));
-  //   }
-  // }
+  @override
+  Future<Result<String>> validateOtp(ValidateOtpParams param) async {
+    try {
+      final response = await remoteDataSource.validateOtp(param);
+      return Success(response);
+    } on DioException catch (e) {
+      return Error(NetworkHelper.dioExceptionMapper(e));
+    } catch (e) {
+      return const Error(ApiFailure('حدث خطأ غير متوقع'));
+    }
+  }
+
+  @override
+  Future<Result<bool>> resetPassword(ResetPasswordParams params) async {
+    try {
+      final response = await remoteDataSource.resetPassword(params);
+      return Success(response);
+    } on DioException catch (e) {
+      return Error(NetworkHelper.dioExceptionMapper(e));
+    } catch (e) {
+      return const Error(ApiFailure('حدث خطأ غير متوقع'));
+    }
+  }
+
+  @override
+  Future<Result<GoogleLoginResponse>> loginWithGoogle() {
+    // TODO: implement loginWithGoogle
+    throw UnimplementedError();
+  }
 }
