@@ -45,14 +45,14 @@ The platform is designed **Arabic-first** for businesses in **Egypt and the Gulf
 
  
 <p align="center">
-<img width="300" alt="login" src="https://github.com/user-attachments/assets/7ddf6426-ea24-4029-9adf-dacfc85da274" />
-<img width="300" alt="upload" src="https://github.com/user-attachments/assets/066c587d-f5b3-4420-86f6-b0d3d12c07cc" />
-<img width="300" alt="dashboard" src="https://github.com/user-attachments/assets/c6f5631c-14ea-41b3-a148-d84d61e3c035" />
+<img width="250" alt="login" src="https://github.com/user-attachments/assets/7ddf6426-ea24-4029-9adf-dacfc85da274" />
+<img width="250" alt="upload" src="https://github.com/user-attachments/assets/066c587d-f5b3-4420-86f6-b0d3d12c07cc" />
+<img width="250" alt="dashboard" src="https://github.com/user-attachments/assets/c6f5631c-14ea-41b3-a148-d84d61e3c035" />
 </p>
 <p align="center">
-<img width="300" alt="insights" src="https://github.com/user-attachments/assets/bf0c852a-cc81-45ee-b07c-77e99379c28c" />
-<img width="300" alt="chat" src="https://github.com/user-attachments/assets/0b6fc7bd-5734-45cd-89ba-31272d01ce9d" />
-<img width="300" alt="history" src="https://github.com/user-attachments/assets/2c784063-1dc4-4650-91bf-33eeeb0f60c3" />
+<img width="250" alt="insights" src="https://github.com/user-attachments/assets/bf0c852a-cc81-45ee-b07c-77e99379c28c" />
+<img width="250" alt="chat" src="https://github.com/user-attachments/assets/0b6fc7bd-5734-45cd-89ba-31272d01ce9d" />
+<img width="250" alt="history" src="https://github.com/user-attachments/assets/2c784063-1dc4-4650-91bf-33eeeb0f60c3" />
 </p>
   
 ---
