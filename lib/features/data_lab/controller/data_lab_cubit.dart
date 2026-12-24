@@ -1,0 +1,37 @@
+import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kira/features/data_lab/data/models/upload_data_param.dart';
+import 'package:kira/features/data_lab/repository/data_lab_repository.dart';
+
+part 'data_lab_state.dart';
+
+class DataLabCubit extends Cubit<DataLabState> {
+  final DataLabRepository _repository;
+
+  DataLabCubit({required this._repository}) : super(DataLabInitial());
+  PlatformFile? file;
+  Future<void> pickFile() async {
+    file = await FilePicker.pickFile(
+      type: FileType.custom,
+      allowedExtensions: ['xlsx', 'xls', 'csv'],
+    );
+    if (file == null) {
+      emit(FilePickingError(msg: "خطأ في تحديد الملف"));
+      return;
+    }
+    final fileSize = file!.lengthSync() ?? await file!.length();
+    if (fileSize! > 10 * 1024 * 1024) {
+      emit(FilePickingError(msg: "حجم الملف بحجم اقصي 10 mb"));
+      return;
+    }
+
+    emit(FilePickingSuccess());
+  }
+
+  Future<void> uploadData(UploadDataParam params) async {
+    final multipartFile = MultipartFile.fromBytes(await file!.readAsBytes());
+    final formData = FormData.fromMap({"file": multipartFile, "param": params});
+    await _repository.uploadData(formData);
+  }
+}
