@@ -134,6 +134,7 @@ class _SignupStepThreeViewState extends State<SignupStepThreeView> {
                                   const Gap(4),
                                   AppDropDownMenu(
                                     enabled: !state.isBusy,
+                                    textInputAction: TextInputAction.next,
                                     items: industries,
                                     hintText: "مجال العمل (Industry)",
                                     controller: industrieController,
@@ -149,6 +150,7 @@ class _SignupStepThreeViewState extends State<SignupStepThreeView> {
                                   const Gap(4),
                                   AppDropDownMenu(
                                     enabled: !state.isBusy,
+                                    textInputAction: TextInputAction.next,
 
                                     items: businessDomains,
                                     hintText:

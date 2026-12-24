@@ -14,6 +14,7 @@ class AppDropDownMenu extends FormField<String> {
   final ValueChanged<String?>? onChanged;
   final double maxMenuHeight;
   final TextEditingController controller;
+  final TextInputAction? textInputAction;
 
   AppDropDownMenu({
     super.key,
@@ -28,9 +29,11 @@ class AppDropDownMenu extends FormField<String> {
     super.enabled,
     AutovalidateMode super.autovalidateMode = AutovalidateMode.disabled,
     required this.controller,
+    this.textInputAction,
   }) : super(
          builder: (field) {
            return _SearchableDropdownControl(
+             textInputAction: textInputAction,
              controller: controller,
              items: items,
              value: field.value,
@@ -51,6 +54,7 @@ class AppDropDownMenu extends FormField<String> {
 
 class _SearchableDropdownControl extends StatefulWidget {
   final TextEditingController controller;
+  final TextInputAction? textInputAction;
 
   final List<String> items;
   final String? value;
@@ -73,6 +77,7 @@ class _SearchableDropdownControl extends StatefulWidget {
     required this.maxMenuHeight,
     required this.onChanged,
     required this.controller,
+    required this.textInputAction,
   });
 
   @override
@@ -380,6 +385,8 @@ class _SearchableDropdownControlState
       child: CompositedTransformTarget(
         link: _layerLink,
         child: TextField(
+          textInputAction: widget.textInputAction,
+
           controller: widget.controller,
           focusNode: _focusNode,
           readOnly: !_isOpen,
