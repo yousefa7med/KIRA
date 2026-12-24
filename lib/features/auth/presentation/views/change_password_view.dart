@@ -1,12 +1,8 @@
-import 'dart:developer';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
-import 'package:kira/core/config/arguments/send_otp_arguments.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
@@ -47,7 +43,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            AppNavigation.pop(context);
+            context.pop();
           },
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
@@ -108,6 +104,8 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                 controller: emailController,
                                 validator: AppValidator.emailValidator(),
                                 enabled: !state.isBusy,
+                                textInputAction: TextInputAction.done,
+                                keyboardType: TextInputType.emailAddress,
                               ),
                               const Gap(4),
 
@@ -122,9 +120,11 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                                   ),
 
                                   GestureDetector(
-                                    onTap: () {
-                                      AppNavigation.pop(context);
-                                    },
+                                    onTap: state.isBusy
+                                        ? null
+                                        : () {
+                                            context.pop();
+                                          },
                                     child: Text(
                                       'تسجيل الدخول',
                                       style: AppTextStyle.bold12.copyWith(
@@ -137,45 +137,32 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                               ),
                             ],
                           ),
-                          BlocBuilder<AuthCubit, AuthState>(
-                            builder: (context, state) {
-                              return AppButtons(
-                                isLoading: state.isLoading(
-                                  AuthAction.changePassword,
-                                ),
-                                onPressed: state.isBusy
-                                    ? null
-                                    : () async {
-                                        // if (formKey.currentState!.validate()) {
-                                        //   log("true");
-                                        //   final result = await context
-                                        //       .read<AuthCubit>()
-                                        //       .requestChangePasswordOTP(
-                                        //         emailController.text,
-                                        //       );
-                                        //   if (result != null) {
-                                        //     AppNavigation.pushName(
-                                        //       context: context,
-                                        //       route: AppRoutes.otp,
-                                        //       argument: result,
-                                        //     );
-                                        //   }
-                                        // }
-                                        AppNavigation.pushName(
-                                          context: context,
-                                          route: AppRoutes.otp,
-                                          argument: SendOtpArguments(
-                                            email: "dfsfdsfsdf@gmail.com",
-                                            remainingSeconds: 10,
-                                          ),
+                          AppButtons(
+                            isLoading: state.isLoading(AuthAction.requestOtp),
+                            onPressed: state.isBusy
+                                ? null
+                                : () async {
+                                    if (formKey.currentState!.validate()) {
+                                      final result = await context
+                                          .read<AuthCubit>()
+                                          .requestChangePasswordOTP(
+                                            emailController.text,
+                                          );
+                                      if (result != null && context.mounted) {
+                                        context.pushNamed(
+                                          AppRoutesNames.otp,
+                                          extra: {
+                                            "email": emailController.text,
+                                            "otpResponse": result,
+                                          },
                                         );
-                                      },
-                                child: const Text(
-                                  "إرسال رمز التحقق",
-                                  style: AppTextStyle.semiBold18,
-                                ),
-                              );
-                            },
+                                      }
+                                    }
+                                  },
+                            child: const Text(
+                              "إرسال رمز التحقق",
+                              style: AppTextStyle.semiBold18,
+                            ),
                           ),
                         ],
                       ),

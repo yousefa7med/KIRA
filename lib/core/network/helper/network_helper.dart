@@ -43,7 +43,8 @@ abstract class NetworkHelper {
 
       case 401:
         return AuthorizationFailure(
-          detail ?? 'البريد أو كلمة المرور غير صحيحة',
+          detail ??
+              "انتهت صلاحية جلسة تسجيل الدخول، من فضلك سجّل الدخول مرة أخرى للمتابعة",
         );
 
       case 404:

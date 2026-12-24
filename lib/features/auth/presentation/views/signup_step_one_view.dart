@@ -1,10 +1,10 @@
+import 'package:go_router/go_router.dart';
 import 'package:kira/core/utilities/app_validators.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
@@ -28,8 +28,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
   late final GlobalKey<FormState> formKey;
   @override
   void initState() {
-    final user = context.read<AuthCubit>().user!;
-    userNameController = TextEditingController(text: user.username);
+    final user = context.read<AuthCubit>().signupParams!;
+    userNameController = TextEditingController(text: user.fullName);
     emailController = TextEditingController(text: user.email);
     passwordController = TextEditingController(text: user.password);
     confirmPasswordController = TextEditingController(text: user.password);
@@ -74,7 +74,7 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                               const Gap(24),
                               IconButton(
                                 onPressed: () {
-                                  AppNavigation.pop(context);
+                                  context.pop(context);
                                 },
                                 icon: SvgPicture.asset(
                                   Assets.iconsArrowBack,
@@ -103,6 +103,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "اسم المستخدم",
                                 controller: userNameController,
                                 validator: AppValidator.signupNameValidator(),
+                                keyboardType: TextInputType.text,
+                                textInputAction: TextInputAction.next,
                               ),
                               const Gap(6),
                               Text(
@@ -116,6 +118,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "البريد الالكتروني",
                                 controller: emailController,
                                 validator: AppValidator.emailValidator(),
+                                keyboardType: TextInputType.emailAddress,
+                                textInputAction: TextInputAction.next,
                               ),
                               const Gap(6),
                               Text(
@@ -129,6 +133,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "كلمة المرور",
                                 controller: passwordController,
                                 isPasswordField: true,
+                                keyboardType: TextInputType.text,
+                                textInputAction: TextInputAction.next,
                                 validator:
                                     AppValidator.signupPasswordValidator(),
                               ),
@@ -144,6 +150,8 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 label: "تأكيد كلمة المرور ",
                                 controller: confirmPasswordController,
                                 isPasswordField: true,
+                                keyboardType: TextInputType.text,
+                                textInputAction: TextInputAction.done,
                                 validator:
                                     AppValidator.confirmPasswordValidator(
                                       originalPasswordGetter: () =>
@@ -162,17 +170,18 @@ class _SignupStepOneViewState extends State<SignupStepOneView> {
                                 ),
                                 onPressed: () {
                                   if (formKey.currentState!.validate()) {
-                                    context.read<AuthCubit>().user = context
+                                    context
                                         .read<AuthCubit>()
-                                        .user!
+                                        .signupParams = context
+                                        .read<AuthCubit>()
+                                        .signupParams!
                                         .copyWith(
-                                          username: userNameController.text,
+                                          fullName: userNameController.text,
                                           email: emailController.text,
                                           password: passwordController.text,
                                         );
-                                    AppNavigation.pushName(
-                                      context: context,
-                                      route: AppRoutes.signupStep2,
+                                    context.pushNamed(
+                                      AppRoutesNames.signupStep2,
                                     );
                                   }
                                 },

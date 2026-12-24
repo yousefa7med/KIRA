@@ -1,11 +1,8 @@
-import 'dart:developer';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
-import 'package:kira/core/config/arguments/reset_password_otp_arguments.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
@@ -14,10 +11,17 @@ import 'package:kira/core/utilities/assets.dart';
 import 'package:kira/core/widgets/app_buttons.dart';
 import 'package:kira/core/widgets/app_text_form_field.dart';
 import 'package:kira/features/auth/controller/cubit/auth_cubit.dart';
+import 'package:kira/features/auth/data/models/paramaters/reset_password_params.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ResetPasswordView extends StatefulWidget {
-  const ResetPasswordView({super.key});
+  final String email;
+  final String resetToken;
+  const ResetPasswordView({
+    super.key,
+    required this.email,
+    required this.resetToken,
+  });
   @override
   State<ResetPasswordView> createState() => _ResetPasswordViewState();
 }
@@ -48,7 +52,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
       appBar: AppBar(
         leading: IconButton(
           onPressed: () {
-            AppNavigation.pop(context);
+            context.pop(context);
           },
           icon: SvgPicture.asset(Assets.iconsArrowBack, height: 28),
         ),
@@ -102,7 +106,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                               const Gap(4),
                               AppTextFormField(
                                 enabled: !state.isBusy,
-
+                                textInputAction: TextInputAction.next,
+                                keyboardType: TextInputType.text,
                                 label: "كلمة المرور الجديدة",
                                 isPasswordField: true,
                                 controller: newPasswordController,
@@ -124,7 +129,8 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                               const Gap(4),
                               AppTextFormField(
                                 enabled: !state.isBusy,
-
+                                textInputAction: TextInputAction.done,
+                                keyboardType: TextInputType.text,
                                 label: "تأكيد كلمة المرور",
                                 isPasswordField: true,
                                 controller: confirmPasswordController,
@@ -140,25 +146,26 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
                             builder: (context, state) {
                               return AppButtons(
                                 isLoading: state.isLoading(
-                                  AuthAction.changePassword,
+                                  AuthAction.resetPassword,
                                 ),
                                 onPressed: state.isBusy
                                     ? null
                                     : () async {
                                         if (formKey.currentState!.validate()) {
-                                          log("true");
-                                          const isSeccess = true;
-                                          if (isSeccess) {
-                                            AppNavigation.pushName(
-                                              context: context,
-                                              route: AppRoutes.otp,
-                                              // argument:
-                                              // ResetPasswordOtpArguments(
-                                              //   newPassword:
-                                              //       newPasswordController
-                                              //           .text,
-                                              // ),
-                                            );
+                                          final params = ResetPasswordParams(
+                                            newPassword:
+                                                newPasswordController.text,
+                                            confirmPassword:
+                                                confirmPasswordController.text,
+                                            email: widget.email,
+                                            resetToken: widget.resetToken,
+                                          );
+
+                                          final isSeccess = await context
+                                              .read<AuthCubit>()
+                                              .resetPassword(params);
+                                          if (isSeccess && context.mounted) {
+                                            context.go(AppRoutes.login);
                                           }
                                         }
                                       },

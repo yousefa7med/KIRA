@@ -1,11 +1,13 @@
+import 'package:go_router/go_router.dart';
+import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/app_validators.dart';
-import 'package:kira/features/auth/data/models/signup_model.dart';
+import 'package:kira/features/auth/data/models/paramaters/login_params.dart';
+import 'package:kira/features/auth/data/models/paramaters/signup_params.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:kira/core/config/configrations.dart';
-import 'package:kira/core/navigations/navigations.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/assets.dart';
@@ -59,10 +61,13 @@ class _LoginViewState extends State<LoginView> {
                     listenWhen: (previous, current) => current is AuthFailure,
 
                     listener: (context, state) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text((state as AuthFailure).message)),
+                      appSnackBar(
+                        context,
+                        (state as AuthFailure).message,
+                        state: SnakeBarState.error,
                       );
                     },
+    
                     builder: (context, state) {
                       return Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -108,6 +113,8 @@ class _LoginViewState extends State<LoginView> {
                                     controller: emailController,
                                     validator: AppValidator.emailValidator(),
                                     enabled: !state.isBusy,
+                                    keyboardType: TextInputType.emailAddress,
+                                    textInputAction: TextInputAction.next,
                                   ),
                                   const Gap(6),
                                   Align(
@@ -129,20 +136,14 @@ class _LoginViewState extends State<LoginView> {
                                     controller: passwordController,
                                     validator:
                                         AppValidator.loginPasswordValidator(),
+                                    keyboardType: TextInputType.text,
+                                    textInputAction: TextInputAction.done,
                                   ),
                                   const Gap(4),
 
                                   Align(
                                     alignment: AlignmentGeometry.centerRight,
                                     child: GestureDetector(
-                                      onTap: () {
-                                        FocusScope.of(context).unfocus();
-                                        AppNavigation.pushName(
-                                          context: context,
-                                          route: AppRoutes.changePassword,
-                                          argument: emailController.text,
-                                        );
-                                      },
                                       child: Text(
                                         "هل نسيت كلمة المرور؟",
                                         style: AppTextStyle.semiBold12.copyWith(
@@ -150,6 +151,13 @@ class _LoginViewState extends State<LoginView> {
                                           decoration: TextDecoration.underline,
                                         ),
                                       ),
+                                      onTap: () {
+                                        FocusScope.of(context).unfocus();
+                                        context.pushNamed(
+                                          AppRoutesNames.changePassword,
+                                          extra: emailController.text,
+                                        );
+                                      },
                                     ),
                                   ),
                                   const Gap(28),
@@ -163,31 +171,25 @@ class _LoginViewState extends State<LoginView> {
                                         : () async {
                                             if (formKey.currentState!
                                                 .validate()) {
+                                              final params = LoginParams(
+                                                email: emailController.text,
+                                                password:
+                                                    passwordController.text,
+                                                rememberMe: true,
+                                              );
                                               final isSeccess = await context
                                                   .read<AuthCubit>()
-                                                  .login(
-                                                    emailController.text,
-                                                    passwordController.text,
-                                                  );
-                                              isSeccess
-                                                  ? {
-                                                      FocusScope.of(
-                                                        context,
-                                                      ).unfocus(),
+                                                  .login(params);
+                                              if (isSeccess &&
+                                                  context.mounted) {
+                                                FocusScope.of(
+                                                  context,
+                                                ).unfocus();
 
-                                                      AppNavigation.pushName(
-                                                        context: context,
-                                                        route: AppRoutes
-                                                            .signupStep1,
-                                                      ),
-                                                    }
-                                                  : ScaffoldMessenger.of(
-                                                      context,
-                                                    ).showSnackBar(
-                                                      const SnackBar(
-                                                        content: Text("data"),
-                                                      ),
-                                                    );
+                                                context.pushNamed(
+                                                  AppRoutesNames.home,
+                                                );
+                                              }
                                             }
                                           },
                                     child: const Text(
@@ -200,55 +202,40 @@ class _LoginViewState extends State<LoginView> {
 
                                   const LoginDivider(),
                                   const Gap(6),
-                                  BlocBuilder<AuthCubit, AuthState>(
-                                    builder: (context, state) {
-                                      return GoogleSignInButton(
-                                        onPressed: state.isBusy
-                                            ? null
-                                            : () async {
-                                                final isSeccess = await context
-                                                    .read<AuthCubit>()
-                                                    .signinWithGoogle();
-                                                isSeccess
-                                                    ? {
-                                                        context
-                                                            .read<AuthCubit>()
-                                                            .user = SignUpModel(
-                                                          username: '',
-                                                          email: '',
-                                                          password: '',
-                                                          phoneNumber: '',
-                                                          birthDate: '',
-                                                          interests: [],
-                                                          industry: '',
-                                                          businessDomain: '',
-                                                          jobTitle: '',
-                                                          companyName: '',
-                                                        ),
-                                                        FocusScope.of(
-                                                          context,
-                                                        ).unfocus(),
+                                  GoogleSignInButton(
+                                    isLoading: state.isLoading(
+                                      AuthAction.googleLogin,
+                                    ),
+                                    onPressed: state.isBusy
+                                        ? null
+                                        : () async {
+                                            final isSeccess = await context
+                                                .read<AuthCubit>()
+                                                .signinWithGoogle();
+                                            if (isSeccess && context.mounted) {
+                                              context
+                                                  .read<AuthCubit>()
+                                                  .signupParams = SignupParams(
+                                                fullName: '',
+                                                email: '',
+                                                password: '',
+                                                phoneNumber: '',
+                                                birthDate: '',
+                                                interests: [],
+                                                industry: '',
+                                                businessDomain: '',
+                                                jobTitle: '',
+                                                companyName: '',
+                                              );
+                                              FocusScope.of(context).unfocus();
 
-                                                        AppNavigation.pushName(
-                                                          context: context,
-                                                          route: AppRoutes
-                                                              .signupStep2,
-                                                        ),
-                                                      }
-                                                    : ScaffoldMessenger.of(
-                                                        context,
-                                                      ).showSnackBar(
-                                                        const SnackBar(
-                                                          content: Text("data"),
-                                                        ),
-                                                      );
-                                              },
-                                        isLoading: state.isLoading(
-                                          AuthAction.googleLogin,
-                                        ),
-                                      );
-                                    },
+                                              context.pushNamed(
+                                                AppRoutesNames.signupStep2,
+                                              );
+                                            }
+                                          },
                                   ),
+
                                   const Gap(12),
                                 ],
                               ),
@@ -266,26 +253,6 @@ class _LoginViewState extends State<LoginView> {
                               ),
 
                               GestureDetector(
-                                onTap: () {
-                                  context.read<AuthCubit>().user = SignUpModel(
-                                    username: '',
-                                    email: '',
-                                    password: '',
-                                    phoneNumber: '',
-                                    birthDate: '',
-                                    interests: [],
-                                    industry: '',
-                                    businessDomain: '',
-                                    jobTitle: '',
-                                    companyName: '',
-                                  );
-                                  FocusScope.of(context).unfocus();
-
-                                  AppNavigation.pushName(
-                                    context: context,
-                                    route: AppRoutes.signupStep1,
-                                  );
-                                },
                                 child: Column(
                                   children: [
                                     Text(
@@ -298,6 +265,25 @@ class _LoginViewState extends State<LoginView> {
                                     const Gap(16),
                                   ],
                                 ),
+                                onTap: () {
+                                  context
+                                      .read<AuthCubit>()
+                                      .signupParams = SignupParams(
+                                    fullName: '',
+                                    email: '',
+                                    password: '',
+                                    phoneNumber: '',
+                                    birthDate: '',
+                                    interests: [],
+                                    industry: '',
+                                    businessDomain: '',
+                                    jobTitle: '',
+                                    companyName: '',
+                                  );
+                                  FocusScope.of(context).unfocus();
+
+                                  context.pushNamed(AppRoutesNames.signupStep1);
+                                },
                               ),
                             ],
                           ),

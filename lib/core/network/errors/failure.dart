@@ -19,3 +19,7 @@ class ApiFailure extends Failure {
 class AuthorizationFailure extends Failure {
   const AuthorizationFailure(super.message);
 }
+
+// class UnAuthenticatedFailure extends Failure {
+//   const UnAuthenticatedFailure(super.message);
+// }

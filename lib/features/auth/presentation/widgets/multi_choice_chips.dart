@@ -8,7 +8,7 @@ class MultiChoiceChips extends StatefulWidget {
   const MultiChoiceChips({
     super.key,
     required this.options,
-    required this.enabled,
+    this.enabled = true,
   });
   final bool enabled;
   final List<String> options;
@@ -22,7 +22,9 @@ class _MultiChoiceChipsState extends State<MultiChoiceChips> {
   late final List<bool> selectedList;
   @override
   void initState() {
-    selectedList = List.filled(widget.options.length, false);
+    final list = context.read<AuthCubit>().signupParams!.interests;
+
+    selectedList = widget.options.map((e) => list.contains(e)).toList();
     super.initState();
   }
 
@@ -30,12 +32,16 @@ class _MultiChoiceChipsState extends State<MultiChoiceChips> {
     if (selectedList[index]) {
       setState(() {
         selectedList[index] = false;
-        context.read<AuthCubit>().user!.interests.remove(widget.options[index]);
+        context.read<AuthCubit>().signupParams!.interests.remove(
+          widget.options[index],
+        );
       });
     } else {
       setState(() {
         selectedList[index] = true;
-        context.read<AuthCubit>().user!.interests.add(widget.options[index]);
+        context.read<AuthCubit>().signupParams!.interests.add(
+          widget.options[index],
+        );
       });
     }
   }

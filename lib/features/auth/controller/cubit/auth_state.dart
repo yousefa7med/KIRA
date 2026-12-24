@@ -6,8 +6,9 @@ enum AuthAction {
   googleLogin,
   signup,
   resendOtp,
-  vetifyOtp,
-  changePassword,
+  validateOtp,
+  resetPassword,
+  requestOtp,
 }
 
 sealed class AuthState {
