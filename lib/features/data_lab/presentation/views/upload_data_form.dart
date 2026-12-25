@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +9,8 @@ import 'package:kira/core/utilities/assets.dart';
 import 'package:kira/core/widgets/app_buttons.dart';
 import 'package:kira/core/widgets/app_text_form_field.dart';
 import 'package:kira/features/auth/presentation/widgets/app_dropdown_menu.dart';
+import 'package:kira/features/data_lab/controller/data_lab_cubit.dart';
+import 'package:kira/features/data_lab/data/models/upload_data_param.dart';
 import 'package:kira/features/data_lab/presentation/widgets/upload_file_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,7 +23,7 @@ class UploadDataForm extends StatefulWidget {
 
 class _UploadDataFormState extends State<UploadDataForm> {
   late final TextEditingController dataSetNameController;
-  late final TextEditingController industrieController;
+  late final TextEditingController industryController;
   late final TextEditingController businessDomainController;
   late final TextEditingController countryNameController;
 
@@ -44,10 +47,18 @@ class _UploadDataFormState extends State<UploadDataForm> {
   ];
   @override
   void initState() {
-    industrieController = TextEditingController();
-    businessDomainController = TextEditingController();
-    dataSetNameController = TextEditingController();
-    countryNameController = TextEditingController();
+    final cubit = context.read<DataLabCubit>();
+
+    industryController = TextEditingController(text: cubit.params?.industry);
+    businessDomainController = TextEditingController(
+      text: cubit.params?.businessdomain,
+    );
+    dataSetNameController = TextEditingController(
+      text: cubit.params?.dataSetName,
+    );
+    countryNameController = TextEditingController(
+      text: cubit.params?.countryName,
+    );
 
     formKey = GlobalKey<FormState>();
 
@@ -56,7 +67,7 @@ class _UploadDataFormState extends State<UploadDataForm> {
 
   @override
   void dispose() {
-    industrieController.dispose();
+    industryController.dispose();
     businessDomainController.dispose();
     countryNameController.dispose();
     dataSetNameController.dispose();
@@ -132,7 +143,7 @@ class _UploadDataFormState extends State<UploadDataForm> {
                                 enabled: true,
                                 items: industries,
                                 hintText: "مجال العمل (Industry)",
-                                controller: industrieController,
+                                controller: industryController,
                                 validator: AppValidator.industryValidator(),
                               ),
                               const Gap(6),
@@ -180,7 +191,26 @@ class _UploadDataFormState extends State<UploadDataForm> {
                                 "التالي",
                                 style: AppTextStyle.semiBold18,
                               ),
-                              onPressed: () {},
+                              onPressed: () async {
+                                if (formKey.currentState!.validate()) {
+                                  final cubit = context.read<DataLabCubit>();
+                                  if (cubit.file != null) {
+                                    cubit.params = UploadDataParam(
+                                      dataSetName: dataSetNameController.text,
+                                      industry: industryController.text,
+                                      businessdomain:
+                                          businessDomainController.text,
+                                      countryName: countryNameController.text,
+                                    );
+                                    final isSuccessed = await cubit
+                                        .uploadData();
+
+                                    if (isSuccessed && context.mounted) {
+                                      context.pushNamed('name');
+                                    }
+                                  }
+                                }
+                              },
                             ),
                             const Gap(80),
                           ],
