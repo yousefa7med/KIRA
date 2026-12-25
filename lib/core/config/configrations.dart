@@ -4,6 +4,8 @@ import 'package:kira/features/auth/presentation/views/change_password_view.dart'
 import 'package:kira/features/auth/presentation/views/reset_password_view.dart';
 import 'package:kira/features/auth/presentation/views/otp_view.dart';
 import 'package:kira/features/auth/presentation/views/splash_view.dart';
+import 'package:kira/features/data_lab/controller/data_lab_cubit.dart';
+import 'package:kira/features/data_lab/presentation/views/upload_data_form.dart';
 import 'package:kira/features/home/controller/cubit/home_cubit.dart';
 import 'package:kira/features/home/presentation/views/home_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -15,7 +17,7 @@ import 'package:kira/features/auth/presentation/views/signup_step_two_view.dart'
 
 abstract class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.uploadDataForm,
     routes: [
       GoRoute(
         name: AppRoutesNames.splash,
@@ -84,6 +86,23 @@ abstract class AppRouter {
           ),
         ],
       ),
+
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider(
+            create: (context) => getIt<DataLabCubit>(),
+            child: child,
+          );
+        },
+        routes: [
+          GoRoute(
+            name: AppRoutesNames.uploadDataForm,
+            path: AppRoutes.uploadDataForm,
+            builder: (context, state) => const UploadDataForm(),
+          ),
+        ],
+      ),
+
       GoRoute(
         name: AppRoutesNames.home,
         path: AppRoutes.home,
@@ -108,6 +127,7 @@ abstract class AppRoutesNames {
   static const String signupStep1 = 'signupStep1';
   static const String signupStep2 = 'signupStep2';
   static const String signupStep3 = 'signupStep3';
+  static const String uploadDataForm = 'upload-data-form';
 }
 
 abstract class AppRoutes {
@@ -119,6 +139,7 @@ abstract class AppRoutes {
   static const String changePassword = '/auth/change-password';
   static const String resetPassword = '/auth/reset-password';
 
+  static const String uploadDataForm = '/data-lab/upload-data-form';
   static const String splash = '/splash';
   static const String home = '/home';
 }

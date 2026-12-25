@@ -7,6 +7,9 @@ import 'package:kira/features/auth/controller/cubit/auth_cubit.dart';
 import 'package:kira/features/auth/data/data_source/auth_local_data_source.dart';
 import 'package:kira/features/auth/data/data_source/auth_remote_data_source.dart';
 import 'package:kira/features/auth/repository/auth_repository.dart';
+import 'package:kira/features/data_lab/controller/data_lab_cubit.dart';
+import 'package:kira/features/data_lab/data/data_source/data_lab_data_source.dart';
+import 'package:kira/features/data_lab/repository/data_lab_repository.dart';
 import 'package:kira/features/home/controller/cubit/home_cubit.dart';
 import 'package:kira/features/home/data/data_source/home_local_data_source.dart';
 import 'package:kira/features/home/data/data_source/home_remote_data_source.dart';
@@ -15,7 +18,9 @@ import 'package:kira/features/home/repository/home_repository.dart';
 final getIt = GetIt.instance;
 
 Future<void> setupDependencies() async {
-  getIt.registerLazySingleton<TokenService>(() => getIt<DioClient>().tokenService);
+  getIt.registerLazySingleton<TokenService>(
+    () => getIt<DioClient>().tokenService,
+  );
   getIt.registerLazySingleton<DioClient>(() => DioClient());
   getIt.registerLazySingleton<ObjectBoxService>(() => ObjectBoxService());
   getIt.registerLazySingleton<SecureStorageService>(
@@ -34,6 +39,9 @@ Future<void> setupDependencies() async {
   getIt.registerLazySingleton<HomeLocalDataSource>(
     () => HomeLocalDataSource(objectBox: getIt()),
   );
+  getIt.registerLazySingleton<DataLabDataSource>(
+    () => DataLabDataSource(dio: getIt()),
+  );
 
   // <================== REPOSITORIES =========================>
 
@@ -45,9 +53,13 @@ Future<void> setupDependencies() async {
     () =>
         HomeRepositoryImp(remoteDataSource: getIt(), localDataSource: getIt()),
   );
+  getIt.registerLazySingleton<DataLabRepository>(
+    () => DataLabRepository(dataSource: getIt()),
+  );
 
   // <================== CONTROLLERS =========================>
 
   getIt.registerFactory<AuthCubit>(() => AuthCubit(authRepository: getIt()));
   getIt.registerFactory<HomeCubit>(() => HomeCubit(homeRepo: getIt()));
+  getIt.registerFactory<DataLabCubit>(() => DataLabCubit(repository: getIt()));
 }

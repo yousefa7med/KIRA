@@ -14,6 +14,8 @@ class Assets {
 
   static const String iconsChat = "assets/icons/chat.svg";
 
+  static const String iconsCsvFile = "assets/icons/csv_file.svg";
+
   static const String iconsEye = "assets/icons/Eye.svg";
 
   static const String iconsEyeSlash = "assets/icons/EyeSlash.svg";
@@ -29,6 +31,10 @@ class Assets {
   static const String iconsUploadImage = "assets/icons/upload_image.svg";
 
   static const String iconsX = "assets/icons/X.svg";
+
+  static const String iconsXlsFile = "assets/icons/xls_file.svg";
+
+  static const String iconsXlsxFile = "assets/icons/xlsx_file.svg";
 
   static const String illustrationsEmailIllustration = "assets/illustrations/email_illustration.svg";
 
