@@ -168,17 +168,22 @@ class _UploadDataFormState extends State<UploadDataForm> {
                                 textInputAction: TextInputAction.done,
                                 validator: AppValidator.jobTitleValidator(),
                               ),
-                              const Gap(12),
+                              const Gap(16),
                               const UploadFileWidget(),
                             ],
                           ),
                         ),
-                        AppButtons(
-                          child: const Text(
-                            "التالي",
-                            style: AppTextStyle.semiBold18,
-                          ),
-                          onPressed: () {},
+                        Column(
+                          children: [
+                            AppButtons(
+                              child: const Text(
+                                "التالي",
+                                style: AppTextStyle.semiBold18,
+                              ),
+                              onPressed: () {},
+                            ),
+                            const Gap(80),
+                          ],
                         ),
                       ],
                     ),
