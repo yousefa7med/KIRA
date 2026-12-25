@@ -17,7 +17,7 @@ import 'package:kira/features/auth/presentation/views/signup_step_two_view.dart'
 
 abstract class AppRouter {
   static final GoRouter router = GoRouter(
-    initialLocation: AppRoutes.uploadDataForm,
+    initialLocation: AppRoutes.home,
     routes: [
       GoRoute(
         name: AppRoutesNames.splash,

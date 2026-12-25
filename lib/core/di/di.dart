@@ -40,7 +40,7 @@ Future<void> setupDependencies() async {
     () => HomeLocalDataSource(objectBox: getIt()),
   );
   getIt.registerLazySingleton<DataLabDataSource>(
-    () => DataLabDataSource(dio: getIt()),
+    () => DataLabDataSource(dio: getIt<DioClient>().dio),
   );
 
   // <================== REPOSITORIES =========================>

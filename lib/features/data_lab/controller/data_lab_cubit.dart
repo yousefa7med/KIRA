@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,22 +13,25 @@ class DataLabCubit extends Cubit<DataLabState> {
 
   DataLabCubit({required this._repository}) : super(DataLabInitial());
   PlatformFile? file;
-  Future<void> pickFile() async {
+  Future<String?> pickFile() async {
     file = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['xlsx', 'xls', 'csv'],
     );
     if (file == null) {
       emit(FilePickingError(msg: "خطأ في تحديد الملف"));
-      return;
+      return null;
     }
     final fileSize = file!.lengthSync() ?? await file!.length();
-    if (fileSize! > 10 * 1024 * 1024) {
+    if (fileSize! > 20 * 1024 * 1024) {
       emit(FilePickingError(msg: "حجم الملف بحجم اقصي 10 mb"));
-      return;
+      file = null;
+      return null;
     }
 
     emit(FilePickingSuccess());
+    log(file!.path ?? "ddfd");
+    return file!.name.split("/").last;
   }
 
   Future<void> uploadData(UploadDataParam params) async {

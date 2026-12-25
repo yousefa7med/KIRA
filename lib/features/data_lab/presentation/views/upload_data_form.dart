@@ -1,10 +1,14 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/app_validators.dart';
+import 'package:kira/core/utilities/assets.dart';
 import 'package:kira/core/widgets/app_buttons.dart';
 import 'package:kira/core/widgets/app_text_form_field.dart';
 import 'package:kira/features/auth/presentation/widgets/app_dropdown_menu.dart';
+import 'package:kira/features/data_lab/presentation/widgets/upload_file_widget.dart';
 import 'package:material_ui/material_ui.dart';
 
 class UploadDataForm extends StatefulWidget {
@@ -66,6 +70,22 @@ class _UploadDataFormState extends State<UploadDataForm> {
       onTap: () => FocusScope.of(context).unfocus(),
 
       child: Scaffold(
+        appBar: AppBar(
+          leading: Padding(
+            padding: const EdgeInsets.only(right: 16.0),
+            child: GestureDetector(
+              onTap: () => context.pop(),
+              child: SvgPicture.asset(
+                Assets.iconsArrowBack,
+                colorFilter: const ColorFilter.mode(
+                  AppColors.darkGreen,
+                  BlendMode.srcIn,
+                ),
+              ),
+            ),
+          ),
+          leadingWidth: 48,
+        ),
         body: SafeArea(
           child: LayoutBuilder(
             builder: (context, constrains) {
@@ -80,6 +100,8 @@ class _UploadDataFormState extends State<UploadDataForm> {
                         Form(
                           key: formKey,
                           child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+
                             children: [
                               Text(
                                 "اسم مجموعة البيانات",
@@ -109,7 +131,6 @@ class _UploadDataFormState extends State<UploadDataForm> {
                               AppDropDownMenu(
                                 enabled: true,
                                 items: industries,
-                                textInputAction: TextInputAction.next,
                                 hintText: "مجال العمل (Industry)",
                                 controller: industrieController,
                                 validator: AppValidator.industryValidator(),
@@ -124,7 +145,6 @@ class _UploadDataFormState extends State<UploadDataForm> {
                               const Gap(4),
                               AppDropDownMenu(
                                 enabled: true,
-                                textInputAction: TextInputAction.next,
                                 items: businessDomains,
                                 hintText: "النشاط التجاري (Business Domain)",
                                 controller: businessDomainController,
@@ -143,15 +163,23 @@ class _UploadDataFormState extends State<UploadDataForm> {
                                 enabled: true,
 
                                 label: "اسم البلد",
-                                controller: dataSetNameController,
+                                controller: countryNameController,
                                 keyboardType: TextInputType.text,
                                 textInputAction: TextInputAction.done,
                                 validator: AppValidator.jobTitleValidator(),
                               ),
+                              const Gap(12),
+                              const UploadFileWidget(),
                             ],
                           ),
                         ),
-                        AppButtons(child: const Text("data"), onPressed: () {}),
+                        AppButtons(
+                          child: const Text(
+                            "التالي",
+                            style: AppTextStyle.semiBold18,
+                          ),
+                          onPressed: () {},
+                        ),
                       ],
                     ),
                   ),

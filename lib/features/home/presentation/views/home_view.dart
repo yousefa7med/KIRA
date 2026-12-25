@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kira/core/config/configrations.dart';
 import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
@@ -84,7 +86,11 @@ class HomeLoadedBody extends StatelessWidget {
             style: AppTextStyle.regular16.copyWith(color: AppColors.lightGrey),
           ),
           const Gap(14),
-          NewAnalysisButton(onPressed: () {}),
+          NewAnalysisButton(
+            onPressed: () {
+              context.pushNamed(AppRoutesNames.uploadDataForm);
+            },
+          ),
           const Gap(16),
           const Divider(color: AppColors.line, thickness: 1.5),
 
