@@ -15,6 +15,8 @@ class DataLabCubit extends Cubit<DataLabState> {
 
   DataLabCubit({required this._repository}) : super(DataLabInitial());
   PlatformFile? file;
+  PlatformFile? logo;
+
   UploadDataParam? params;
   StreamSubscription<Result<TimelineStep>>? _progressSubscription;
 
@@ -35,6 +37,43 @@ class DataLabCubit extends Cubit<DataLabState> {
     }
 
     return file!.name.split("/").last;
+  }
+
+  Future<String?> pickCompanyLogo() async {
+    file = await FilePicker.pickFile(
+      type: FileType.custom,
+      allowedExtensions: ['png', 'jpg', 'jpeg', 'webp', 'svg'],
+    );
+
+    if (logo == null) {
+      emit(FilePickingError(msg: "لم يتم تحديد صورة"));
+      return null;
+    }
+
+    final fileSize = await logo!.length();
+
+    if (fileSize! > 5 * 1024 * 1024) {
+      emit(FilePickingError(msg: "الحد الأقصى لحجم الصورة 5 MB"));
+      logo = null;
+      return null;
+    }
+
+    return logo!.path;
+  }
+
+  Future<bool> chooseKpisAndLogo() async {
+    final multipartFile = MultipartFile.fromBytes(await logo!.readAsBytes());
+    final formData = FormData.fromMap({"file": multipartFile, "kpis": params});
+    final result = await _repository.chooseKpisAndLogo(formData);
+
+    switch (result) {
+      case Success<bool>():
+        return result.data;
+
+      case Error<bool>():
+        emit(DataUploadingError(msg: result.failure.message));
+        return false;
+    }
   }
 
   Future<bool> uploadData() async {

@@ -20,6 +20,16 @@ class DataLabRepository {
       return const Error(ApiFailure('حدث خطأ غير متوقع'));
     }
   }
+  Future<Result<bool>> chooseKpisAndLogo(FormData formData) async {
+    try {
+      final result = await _dataSource.chooseKpisAndLogo(formData);
+      return Success(result == result);
+    } on DioException catch (e) {
+      return Error(NetworkHelper.dioExceptionMapper(e));
+    } catch (e) {
+      return const Error(ApiFailure('حدث خطأ غير متوقع'));
+    }
+  }
 
   Stream<Result<TimelineStep>> getAIProgress(String jobID) async* {
     try {

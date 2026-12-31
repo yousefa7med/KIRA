@@ -13,6 +13,11 @@ class DataLabDataSource {
     return response.data;
   }
 
+  Future<Map<String, dynamic>> chooseKpisAndLogo(FormData formData) async {
+    final response = await dio.post("path");
+    return response.data;
+  }
+
   Stream<TimelineStep> getAIProgress(String jobID) async* {
     final response = await dio.get<ResponseBody>(
       "path",

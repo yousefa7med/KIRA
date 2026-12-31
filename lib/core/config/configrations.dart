@@ -6,6 +6,7 @@ import 'package:kira/features/auth/presentation/views/otp_view.dart';
 import 'package:kira/features/auth/presentation/views/splash_view.dart';
 import 'package:kira/features/data_lab/controller/data_lab_cubit.dart';
 import 'package:kira/features/data_lab/presentation/views/ai_progress_view.dart';
+import 'package:kira/features/data_lab/presentation/views/kpis_and_logo_form.dart';
 import 'package:kira/features/data_lab/presentation/views/upload_data_form.dart';
 import 'package:kira/features/home/controller/cubit/home_cubit.dart';
 import 'package:kira/features/home/presentation/views/home_view.dart';
@@ -106,6 +107,11 @@ abstract class AppRouter {
             path: AppRoutes.aiProgressView,
             builder: (context, state) => const AiProgressView(),
           ),
+          GoRoute(
+            name: AppRoutesNames.kpisAndLogoForm,
+            path: AppRoutes.kpisAndLogoForm,
+            builder: (context, state) => const KpisAndLogoForm(),
+          ),
         ],
       ),
 
@@ -135,6 +141,7 @@ abstract class AppRoutesNames {
   static const String signupStep3 = 'signupStep3';
   static const String uploadDataForm = 'upload-data-form';
   static const String aiProgressView = 'ai-progress-view';
+  static const String kpisAndLogoForm = 'kpis-and-logo-form';
 }
 
 abstract class AppRoutes {
@@ -150,4 +157,5 @@ abstract class AppRoutes {
   static const String splash = '/splash';
   static const String home = '/home';
   static const String aiProgressView = '/data-lab/ai-progress-view';
+  static const String kpisAndLogoForm = '/data-lab/kpis-and-logo-form';
 }

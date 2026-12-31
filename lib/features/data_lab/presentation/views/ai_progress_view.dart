@@ -56,7 +56,7 @@ class _AiProgressViewState extends State<AiProgressView>
                     state: SnakeBarState.error,
                   );
                 } else if (state is AiProgressDone) {
-                  context.goNamed("AppRoutesNames.");
+                  context.goNamed(AppRoutesNames.kpisAndLogoForm);
                 }
               },
               builder: (context, state) {
