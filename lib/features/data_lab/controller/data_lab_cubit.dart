@@ -1,9 +1,10 @@
-import 'dart:developer';
+import 'dart:async';
 
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kira/core/network/utils/result.dart';
+import 'package:kira/features/data_lab/data/models/time_line_step.dart';
 import 'package:kira/features/data_lab/data/models/upload_data_param.dart';
 import 'package:kira/features/data_lab/repository/data_lab_repository.dart';
 
@@ -15,6 +16,8 @@ class DataLabCubit extends Cubit<DataLabState> {
   DataLabCubit({required this._repository}) : super(DataLabInitial());
   PlatformFile? file;
   UploadDataParam? params;
+  StreamSubscription<Result<TimelineStep>>? _progressSubscription;
+
   Future<String?> pickFile() async {
     file = await FilePicker.pickFile(
       type: FileType.custom,
@@ -31,8 +34,6 @@ class DataLabCubit extends Cubit<DataLabState> {
       return null;
     }
 
-    emit(FilePickingSuccess());
-    log(file!.path ?? "ddfd");
     return file!.name.split("/").last;
   }
 
@@ -49,5 +50,55 @@ class DataLabCubit extends Cubit<DataLabState> {
         emit(DataUploadingError(msg: result.failure.message));
         return false;
     }
+  }
+
+  void startTrackingAIProgress(String jobID) {
+    _progressSubscription?.cancel();
+
+    _progressSubscription = _repository
+        .getAIProgress(jobID)
+        .listen(
+          (result) {
+            switch (result) {
+              case Success<TimelineStep>():
+                if (state is AiTimeLineUpdated) {
+                  emit(
+                    AiTimeLineUpdated(
+                      timeLineList: [
+                        ...((state as AiTimeLineUpdated).timeLineList),
+                        result.data,
+                      ],
+                    ),
+                  );
+                } else if (state is AiTimeLineError) {
+                  emit(
+                    AiTimeLineUpdated(
+                      timeLineList: [
+                        ...((state as AiTimeLineError).timeLineList),
+                        result.data,
+                      ],
+                    ),
+                  );
+                }
+              case Error<TimelineStep>():
+                emit(
+                  AiTimeLineError(
+                    timeLineList: ((state as AiTimeLineError).timeLineList),
+                    errMsg: result.failure.message,
+                  ),
+                );
+            }
+          },
+          onDone: () {
+            _progressSubscription?.cancel();
+            emit(AiProgressDone());
+          },
+        );
+  }
+
+  @override
+  Future<void> close() {
+    _progressSubscription?.cancel();
+    return super.close();
   }
 }

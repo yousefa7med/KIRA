@@ -6,7 +6,20 @@ final class DataLabInitial extends DataLabState {}
 
 final class DataUploading extends DataLabState {}
 
-final class FilePickingSuccess extends DataLabState {}
+final class AiTimeLineUpdated extends DataLabState {
+  final List<TimelineStep> timeLineList;
+
+  AiTimeLineUpdated({required this.timeLineList});
+}
+
+final class AiProgressDone extends DataLabState {}
+
+// <<<<<<<<<<<<<<<<<<<<< Errors >>>>>>>>>>>>>>>>>>>>>
+final class AiTimeLineError extends DataLabState {
+  final List<TimelineStep> timeLineList;
+  final String errMsg;
+  AiTimeLineError({required this.timeLineList, required this.errMsg});
+}
 
 final class FilePickingError extends DataLabState {
   final String msg;

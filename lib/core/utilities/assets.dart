@@ -2,6 +2,8 @@
 class Assets {
   Assets._();
   
+  static const String animationsKiraLogo = "assets/animations/kira_logo.json";
+
   static const String iconsArrowBack = "assets/icons/arrow_back.svg";
 
   static const String iconsArrowDown = "assets/icons/arrow_down.svg";
@@ -13,6 +15,8 @@ class Assets {
   static const String iconsCalender = "assets/icons/calender.svg";
 
   static const String iconsChat = "assets/icons/chat.svg";
+
+  static const String iconsCheck = "assets/icons/check.svg";
 
   static const String iconsCsvFile = "assets/icons/csv_file.svg";
 

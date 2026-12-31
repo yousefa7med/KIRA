@@ -2,6 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kira/core/config/configrations.dart';
+import 'package:kira/core/overlays/app_snackbar.dart';
 import 'package:kira/core/utilities/App_colors.dart';
 import 'package:kira/core/utilities/app_text_style.dart';
 import 'package:kira/core/utilities/app_validators.dart';
@@ -80,147 +82,163 @@ class _UploadDataFormState extends State<UploadDataForm> {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
 
-      child: Scaffold(
-        appBar: AppBar(
-          leading: Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: GestureDetector(
-              onTap: () => context.pop(),
-              child: SvgPicture.asset(
-                Assets.iconsArrowBack,
-                colorFilter: const ColorFilter.mode(
-                  AppColors.darkGreen,
-                  BlendMode.srcIn,
+      child: BlocListener<DataLabCubit, DataLabState>(
+        listenWhen: (previous, current) =>
+            current is FilePickingError || current is DataUploadingError,
+
+        listener: (context, state) {
+          if (state is FilePickingError) {
+            appSnackBar(context, state.msg, state: SnakeBarState.error);
+          } else if (state is DataUploadingError) {
+            appSnackBar(context, state.msg, state: SnakeBarState.error);
+          }
+        },
+        child: Scaffold(
+          appBar: AppBar(
+            leading: Padding(
+              padding: const EdgeInsets.only(right: 16.0),
+              child: GestureDetector(
+                onTap: () => context.pop(),
+                child: SvgPicture.asset(
+                  Assets.iconsArrowBack,
+                  colorFilter: const ColorFilter.mode(
+                    AppColors.darkGreen,
+                    BlendMode.srcIn,
+                  ),
                 ),
               ),
             ),
+            leadingWidth: 48,
           ),
-          leadingWidth: 48,
-        ),
-        body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constrains) {
-              return SingleChildScrollView(
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constrains.maxHeight),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Form(
-                          key: formKey,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+          body: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constrains) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constrains.maxHeight,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Form(
+                            key: formKey,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
 
-                            children: [
-                              Text(
-                                "اسم مجموعة البيانات",
-                                style: AppTextStyle.semiBold20.copyWith(
-                                  color: AppColors.primary,
+                              children: [
+                                Text(
+                                  "اسم مجموعة البيانات",
+                                  style: AppTextStyle.semiBold20.copyWith(
+                                    color: AppColors.primary,
+                                  ),
                                 ),
-                              ),
-                              const Gap(4),
-                              AppTextFormField(
-                                enabled: true,
+                                const Gap(4),
+                                AppTextFormField(
+                                  enabled: true,
 
-                                label: "اسم مجموعة البيانات",
-                                controller: dataSetNameController,
-                                keyboardType: TextInputType.text,
-                                textInputAction: TextInputAction.next,
-                                validator: AppValidator.jobTitleValidator(),
-                              ),
-                              const Gap(6),
+                                  label: "اسم مجموعة البيانات",
+                                  controller: dataSetNameController,
+                                  keyboardType: TextInputType.text,
+                                  textInputAction: TextInputAction.next,
+                                  validator: AppValidator.jobTitleValidator(),
+                                ),
+                                const Gap(6),
 
-                              Text(
-                                "مجال العمل",
-                                style: AppTextStyle.semiBold20.copyWith(
-                                  color: AppColors.primary,
+                                Text(
+                                  "مجال العمل",
+                                  style: AppTextStyle.semiBold20.copyWith(
+                                    color: AppColors.primary,
+                                  ),
                                 ),
-                              ),
-                              const Gap(4),
-                              AppDropDownMenu(
-                                enabled: true,
-                                items: industries,
-                                hintText: "مجال العمل (Industry)",
-                                controller: industryController,
-                                validator: AppValidator.industryValidator(),
-                              ),
-                              const Gap(6),
-                              Text(
-                                "النشاط التجاري",
-                                style: AppTextStyle.semiBold20.copyWith(
-                                  color: AppColors.primary,
+                                const Gap(4),
+                                AppDropDownMenu(
+                                  enabled: true,
+                                  items: industries,
+                                  hintText: "مجال العمل (Industry)",
+                                  controller: industryController,
+                                  validator: AppValidator.industryValidator(),
                                 ),
-                              ),
-                              const Gap(4),
-                              AppDropDownMenu(
-                                enabled: true,
-                                items: businessDomains,
-                                hintText: "النشاط التجاري (Business Domain)",
-                                controller: businessDomainController,
-                                validator:
-                                    AppValidator.businessDomainValidator(),
-                              ),
-                              const Gap(6),
-                              Text(
-                                "البلد",
-                                style: AppTextStyle.semiBold20.copyWith(
-                                  color: AppColors.primary,
+                                const Gap(6),
+                                Text(
+                                  "النشاط التجاري",
+                                  style: AppTextStyle.semiBold20.copyWith(
+                                    color: AppColors.primary,
+                                  ),
                                 ),
-                              ),
-                              const Gap(4),
-                              AppTextFormField(
-                                enabled: true,
+                                const Gap(4),
+                                AppDropDownMenu(
+                                  enabled: true,
+                                  items: businessDomains,
+                                  hintText: "النشاط التجاري (Business Domain)",
+                                  controller: businessDomainController,
+                                  validator:
+                                      AppValidator.businessDomainValidator(),
+                                ),
+                                const Gap(6),
+                                Text(
+                                  "البلد",
+                                  style: AppTextStyle.semiBold20.copyWith(
+                                    color: AppColors.primary,
+                                  ),
+                                ),
+                                const Gap(4),
+                                AppTextFormField(
+                                  enabled: true,
 
-                                label: "اسم البلد",
-                                controller: countryNameController,
-                                keyboardType: TextInputType.text,
-                                textInputAction: TextInputAction.done,
-                                validator: AppValidator.jobTitleValidator(),
-                              ),
-                              const Gap(16),
-                              const UploadFileWidget(),
-                            ],
+                                  label: "اسم البلد",
+                                  controller: countryNameController,
+                                  keyboardType: TextInputType.text,
+                                  textInputAction: TextInputAction.done,
+                                  validator: AppValidator.jobTitleValidator(),
+                                ),
+                                const Gap(16),
+                                const UploadFileWidget(),
+                              ],
+                            ),
                           ),
-                        ),
-                        Column(
-                          children: [
-                            AppButtons(
-                              child: const Text(
-                                "التالي",
-                                style: AppTextStyle.semiBold18,
-                              ),
-                              onPressed: () async {
-                                if (formKey.currentState!.validate()) {
-                                  final cubit = context.read<DataLabCubit>();
-                                  if (cubit.file != null) {
-                                    cubit.params = UploadDataParam(
-                                      dataSetName: dataSetNameController.text,
-                                      industry: industryController.text,
-                                      businessdomain:
-                                          businessDomainController.text,
-                                      countryName: countryNameController.text,
-                                    );
-                                    final isSuccessed = await cubit
-                                        .uploadData();
+                          Column(
+                            children: [
+                              AppButtons(
+                                child: const Text(
+                                  "التالي",
+                                  style: AppTextStyle.semiBold18,
+                                ),
+                                onPressed: () async {
+                                  if (formKey.currentState!.validate()) {
+                                    final cubit = context.read<DataLabCubit>();
+                                    if (cubit.file != null) {
+                                      cubit.params = UploadDataParam(
+                                        dataSetName: dataSetNameController.text,
+                                        industry: industryController.text,
+                                        businessdomain:
+                                            businessDomainController.text,
+                                        countryName: countryNameController.text,
+                                      );
+                                      final isSuccessed = await cubit
+                                          .uploadData();
 
-                                    if (isSuccessed && context.mounted) {
-                                      context.pushNamed('name');
+                                      if (isSuccessed && context.mounted) {
+                                        context.pushNamed(
+                                          AppRoutesNames.aiProgressView,
+                                        );
+                                      }
                                     }
                                   }
-                                }
-                              },
-                            ),
-                            const Gap(80),
-                          ],
-                        ),
-                      ],
+                                },
+                              ),
+                              const Gap(80),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),
